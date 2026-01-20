@@ -9,6 +9,7 @@ export interface Sport {
     teamSize: number;
     icon: string; // Emoji for simplicity
     isTeamSport: boolean; // true for team sports, false for individual
+    roles: string[]; // Sport-specific player roles
 }
 
 export const sports: Sport[] = [
@@ -18,6 +19,7 @@ export const sports: Sport[] = [
         teamSize: 11,
         icon: "🏏",
         isTeamSport: true,
+        roles: ["Batsman", "Bowler", "All-rounder", "Wicketkeeper"],
     },
     {
         name: "Football",
@@ -25,6 +27,7 @@ export const sports: Sport[] = [
         teamSize: 11,
         icon: "⚽",
         isTeamSport: true,
+        roles: ["Goalkeeper", "Defender", "Midfielder", "Forward"],
     },
     {
         name: "Kabaddi",
@@ -32,20 +35,23 @@ export const sports: Sport[] = [
         teamSize: 7,
         icon: "🤼",
         isTeamSport: true,
+        roles: ["Raider", "Defender", "All-rounder"],
     },
     {
         name: "Badminton",
         slug: "badminton",
         teamSize: 2,
         icon: "🏸",
-        isTeamSport: false, // Doubles available but primarily individual
+        isTeamSport: false,
+        roles: ["Singles", "Doubles"],
     },
     {
         name: "Table Tennis",
         slug: "table-tennis",
         teamSize: 2,
         icon: "🏓",
-        isTeamSport: false, // Doubles available but primarily individual
+        isTeamSport: false,
+        roles: ["Singles", "Doubles"],
     },
     {
         name: "Chess",
@@ -53,6 +59,7 @@ export const sports: Sport[] = [
         teamSize: 1,
         icon: "♟️",
         isTeamSport: false,
+        roles: ["Player"],
     },
     {
         name: "Volleyball",
@@ -60,6 +67,7 @@ export const sports: Sport[] = [
         teamSize: 6,
         icon: "🏐",
         isTeamSport: true,
+        roles: ["Setter", "Spiker", "Libero", "Blocker"],
     },
     {
         name: "Basketball",
@@ -67,6 +75,7 @@ export const sports: Sport[] = [
         teamSize: 5,
         icon: "🏀",
         isTeamSport: true,
+        roles: ["Point Guard", "Shooting Guard", "Center", "Forward"],
     },
 ];
 

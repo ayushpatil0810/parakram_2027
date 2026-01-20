@@ -2,10 +2,11 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { sports, generateParticipantId, generateTeamId, Sport } from "@/app/data/sports";
+import { sports, Sport } from "@/app/data/sports";
 import { departments } from "@/app/data/departments";
 import Navigation from "@/app/components/Navigation";
 import Footer from "@/app/components/Footer";
+import { registerParticipant, createTeam, updateParticipantTeam } from "@/app/services";
 
 type Gender = "male" | "female" | "other";
 type Role = "player" | "captain";
@@ -45,18 +46,6 @@ interface RegistrationResult {
 
 // Generate unique ID for player entries
 const generatePlayerId = () => `player-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
-
-// Sport-specific roles
-const sportRoles: Record<string, string[]> = {
-    cricket: ["Batsman", "Bowler", "All-rounder", "Wicketkeeper"],
-    football: ["Goalkeeper", "Defender", "Midfielder", "Forward"],
-    kabaddi: ["Raider", "Defender", "All-rounder"],
-    badminton: ["Singles", "Doubles"],
-    "table-tennis": ["Singles", "Doubles"],
-    chess: ["Player"],
-    volleyball: ["Setter", "Spiker", "Libero", "Blocker"],
-    basketball: ["Point Guard", "Shooting Guard", "Center", "Forward"],
-};
 
 export default function RegisterPage() {
     const [formData, setFormData] = useState<FormData>({
@@ -163,17 +152,29 @@ export default function RegisterPage() {
 
         setIsSubmitting(true);
 
-        // Simulate API call
-        await new Promise((resolve) => setTimeout(resolve, 800));
+        try {
+            // Register participant using service
+            const participantId = await registerParticipant({
+                fullName: formData.fullName,
+                email: formData.email,
+                phone: formData.phone,
+                gender: formData.gender as "male" | "female" | "other",
+                department: formData.department,
+                yearOfStudy: formData.yearOfStudy as "2nd" | "3rd" | "4th" | "",
+                sport: formData.sport,
+                role: formData.role as "player" | "captain",
+            });
 
-        const participantId = generateParticipantId();
-
-        if (formData.role === "captain") {
-            setResult({ participantId });
-            setStep("team");
-        } else {
-            setResult({ participantId });
-            setStep("success");
+            if (formData.role === "captain") {
+                setResult({ participantId });
+                setStep("team");
+            } else {
+                setResult({ participantId });
+                setStep("success");
+            }
+        } catch (error) {
+            console.error("Registration failed:", error);
+            setErrors({ fullName: "Registration failed. Please try again." });
         }
 
         setIsSubmitting(false);
@@ -186,18 +187,37 @@ export default function RegisterPage() {
 
         setIsSubmitting(true);
 
-        // Simulate API call
-        await new Promise((resolve) => setTimeout(resolve, 800));
+        try {
+            // Create team using service
+            const teamId = await createTeam({
+                teamName: teamFormData.teamName,
+                department: teamFormData.department,
+                sport: formData.sport,
+                captainId: result?.participantId || "",
+                players: teamFormData.players.map(p => ({
+                    id: p.id,
+                    name: p.name,
+                    gender: p.gender as "male" | "female" | "other" | "",
+                    role: p.role,
+                })),
+            });
 
-        const teamId = generateTeamId();
+            // Link team to captain's participant record
+            if (result?.participantId) {
+                await updateParticipantTeam(result.participantId, teamId);
+            }
 
-        setResult((prev) => ({
-            ...prev!,
-            teamId,
-            teamName: teamFormData.teamName,
-            playerCount: teamFormData.players.length + 1, // +1 for captain
-        }));
-        setStep("success");
+            setResult((prev) => ({
+                ...prev!,
+                teamId,
+                teamName: teamFormData.teamName,
+                playerCount: teamFormData.players.length + 1,
+            }));
+            setStep("success");
+        } catch (error) {
+            console.error("Team creation failed:", error);
+            setErrors({ teamName: "Team creation failed. Please try again." });
+        }
 
         setIsSubmitting(false);
     };
@@ -251,7 +271,7 @@ export default function RegisterPage() {
     };
 
     const selectedSport = sports.find((s) => s.slug === formData.sport);
-    const availableRoles = formData.sport ? sportRoles[formData.sport] || [] : [];
+    const availableRoles = selectedSport?.roles || [];
     const requiredPlayerCount = selectedSport ? selectedSport.teamSize - 1 : 0;
 
     return (

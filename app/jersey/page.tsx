@@ -2,6 +2,8 @@
 
 import { useState, useRef } from "react";
 import { validateParticipantId } from "@/app/data/sports";
+import { submitJerseyOrder, validateParticipantExists } from "@/app/services";
+import type { JerseySize } from "@/app/services";
 
 /*
  * Jersey Purchase Page
@@ -213,15 +215,38 @@ export default function JerseyPage() {
         setIsSubmitting(true);
 
         try {
-            // TODO: Integrate with Appwrite
-            // 1. Upload screenshot to Appwrite Storage
-            // 2. Create document in Appwrite Database with form data + file ID
+            // Validate participant ID exists in database
+            const participantExists = await validateParticipantExists(
+                formData.participantId.trim().toUpperCase()
+            );
 
-            // Simulate API call
-            await new Promise((resolve) => setTimeout(resolve, 2000));
+            if (!participantExists) {
+                setErrors({
+                    participantId: "This Participant ID was not found. Please check and try again.",
+                });
+                setIsSubmitting(false);
+                return;
+            }
+
+            // Submit order using service
+            await submitJerseyOrder(
+                {
+                    participantId: formData.participantId.trim(),
+                    fullName: formData.fullName,
+                    jerseyName: formData.jerseyName,
+                    jerseyNumber: formData.jerseyNumber,
+                    email: formData.email,
+                    phone: formData.phone,
+                    department: formData.department,
+                    team: formData.team,
+                    size: formData.size as JerseySize,
+                },
+                formData.screenshot!
+            );
 
             setIsSubmitted(true);
-        } catch {
+        } catch (error) {
+            console.error("Order submission failed:", error);
             setErrors({
                 screenshot: "Something went wrong. Please try again or contact us.",
             });
