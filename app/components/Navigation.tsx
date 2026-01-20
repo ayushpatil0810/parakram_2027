@@ -46,7 +46,7 @@ export default function Navigation() {
 
     const navLinks = [
         { label: "About", href: "#about" },
-        { label: "Teams", href: "#teams" },
+        { label: "Sports", href: "/sports" },
         { label: "Schedule", href: "#schedule" },
     ];
 

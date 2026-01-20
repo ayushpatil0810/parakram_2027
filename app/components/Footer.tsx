@@ -21,8 +21,8 @@ export default function Footer() {
                             PARAKRAM
                         </h3>
                         <p className="font-body text-cream-dim mt-4 max-w-sm">
-                            The ultimate college sports fest. Where passion meets
-                            the arena and legends are born.
+                            The annual inter-department sports fest of Dr. D. Y. Patil Institute
+                            of Technology, Pimpri. Where champions rise.
                         </p>
 
                         {/* Social Links */}
@@ -67,8 +67,8 @@ export default function Footer() {
                                 </a>
                             </li>
                             <li>
-                                <a href="#teams" className="font-body text-cream-dim hover:text-cream transition-colors">
-                                    Teams
+                                <a href="/sports" className="font-body text-cream-dim hover:text-cream transition-colors">
+                                    Sports
                                 </a>
                             </li>
                             <li>
@@ -89,14 +89,14 @@ export default function Footer() {
                         <h4 className="font-display text-lg text-cream mb-6">Contact</h4>
                         <ul className="space-y-3">
                             <li className="font-body text-cream-dim">
-                                parakram@college.edu
+                                parakram@ditpimpri.edu.in
                             </li>
                             <li className="font-body text-cream-dim">
                                 +91 98765 43210
                             </li>
                             <li className="font-body text-cream-dim">
-                                Sports Complex,<br />
-                                College Campus
+                                DIT Pimpri,<br />
+                                Pune, Maharashtra
                             </li>
                         </ul>
                     </div>
@@ -105,11 +105,11 @@ export default function Footer() {
                 {/* Bottom Bar */}
                 <div className="mt-16 pt-8 border-t border-cream/10 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                     <p className="font-body text-sm text-cream-dim">
-                        © {currentYear} Parakram. Made with pride.
+                        © {currentYear} Parakram | DIT Pimpri
                     </p>
 
                     <p className="font-body text-xs text-dust">
-                        Crafted for the love of sports.
+                        Dr. D. Y. Patil Institute of Technology, Pimpri
                     </p>
                 </div>
             </div>

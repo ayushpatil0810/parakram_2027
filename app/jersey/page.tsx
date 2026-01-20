@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef } from "react";
+import { validateParticipantId } from "@/app/data/sports";
 
 /*
  * Jersey Purchase Page
@@ -42,7 +43,10 @@ const departments = [
 const sizes = ["XS", "S", "M", "L", "XL", "XXL"];
 
 interface FormData {
+    participantId: string;
     fullName: string;
+    jerseyName: string;
+    jerseyNumber: string;
     email: string;
     phone: string;
     department: string;
@@ -52,7 +56,10 @@ interface FormData {
 }
 
 interface FormErrors {
+    participantId?: string;
     fullName?: string;
+    jerseyName?: string;
+    jerseyNumber?: string;
     email?: string;
     phone?: string;
     department?: string;
@@ -63,7 +70,10 @@ interface FormErrors {
 
 export default function JerseyPage() {
     const [formData, setFormData] = useState<FormData>({
+        participantId: "",
         fullName: "",
+        jerseyName: "",
+        jerseyNumber: "",
         email: "",
         phone: "",
         department: "",
@@ -84,8 +94,30 @@ export default function JerseyPage() {
     const validateForm = (): boolean => {
         const newErrors: FormErrors = {};
 
+        // Participant ID validation - most important check first
+        if (!formData.participantId.trim()) {
+            newErrors.participantId = "Please enter your Participant ID";
+        } else if (!validateParticipantId(formData.participantId.trim().toUpperCase())) {
+            newErrors.participantId = "This doesn't look like a valid Participant ID. It should be in the format PKM26-XXXXX";
+        }
+
         if (!formData.fullName.trim()) {
             newErrors.fullName = "Please enter your full name";
+        }
+
+        if (!formData.jerseyName.trim()) {
+            newErrors.jerseyName = "Please enter the name for your jersey";
+        } else if (formData.jerseyName.length > 15) {
+            newErrors.jerseyName = "Jersey name must be 15 characters or less";
+        }
+
+        if (!formData.jerseyNumber.trim()) {
+            newErrors.jerseyNumber = "Please enter your jersey number";
+        } else {
+            const num = parseInt(formData.jerseyNumber);
+            if (isNaN(num) || num < 1 || num > 99) {
+                newErrors.jerseyNumber = "Jersey number must be between 1-99";
+            }
         }
 
         if (!formData.email.trim()) {
@@ -378,13 +410,58 @@ export default function JerseyPage() {
                     {/* Right: Form */}
                     <div>
                         <form onSubmit={handleSubmit} className="space-y-6">
+                            {/* Registration Info Banner */}
+                            <div className="bg-turf/10 border border-turf/30 p-4 mb-2">
+                                <div className="flex items-start gap-3">
+                                    <svg className="w-5 h-5 text-turf-light flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                    <div>
+                                        <p className="font-body text-sm text-cream">
+                                            Jerseys are exclusively for registered participants.
+                                        </p>
+                                        <p className="font-body text-xs text-dust mt-1">
+                                            Don't have a Participant ID? <a href="/register" className="text-gold hover:underline">Register for the event</a> first to get yours.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Participant ID */}
+                            <div>
+                                <label
+                                    htmlFor="participantId"
+                                    className="block font-body text-sm text-cream mb-2"
+                                >
+                                    Participant ID <span className="text-ember">*</span>
+                                </label>
+                                <input
+                                    type="text"
+                                    id="participantId"
+                                    name="participantId"
+                                    value={formData.participantId}
+                                    onChange={handleInputChange}
+                                    placeholder="e.g. PKM26-A3B7C"
+                                    className={`w-full bg-coal-light px-4 py-3 font-body text-cream placeholder:text-dust/50 border ${errors.participantId ? "border-ember" : "border-cream/10"
+                                        } focus:border-gold focus:outline-none transition-colors uppercase tracking-wider`}
+                                />
+                                {errors.participantId && (
+                                    <p className="error-message font-body text-sm text-ember mt-2">
+                                        {errors.participantId}
+                                    </p>
+                                )}
+                                <p className="font-body text-xs text-dust mt-2">
+                                    You received this ID when you registered for Parakram 2026
+                                </p>
+                            </div>
+
                             {/* Full Name */}
                             <div>
                                 <label
                                     htmlFor="fullName"
                                     className="block font-body text-sm text-cream mb-2"
                                 >
-                                    Full Name
+                                    Full Name <span className="text-ember">*</span>
                                 </label>
                                 <input
                                     type="text"
@@ -392,7 +469,7 @@ export default function JerseyPage() {
                                     name="fullName"
                                     value={formData.fullName}
                                     onChange={handleInputChange}
-                                    placeholder="As it should appear on jersey"
+                                    placeholder="Your legal full name"
                                     className={`w-full bg-coal-light px-4 py-3 font-body text-cream placeholder:text-dust/50 border ${errors.fullName ? "border-ember" : "border-cream/10"
                                         } focus:border-gold focus:outline-none transition-colors`}
                                 />
@@ -402,6 +479,68 @@ export default function JerseyPage() {
                                     </p>
                                 )}
                             </div>
+
+                            {/* Jersey Name and Number - Side by Side */}
+                            <div className="grid grid-cols-2 gap-4">
+                                {/* Jersey Name */}
+                                <div>
+                                    <label
+                                        htmlFor="jerseyName"
+                                        className="block font-body text-sm text-cream mb-2"
+                                    >
+                                        Name on Jersey <span className="text-ember">*</span>
+                                    </label>
+                                    <input
+                                        type="text"
+                                        id="jerseyName"
+                                        name="jerseyName"
+                                        value={formData.jerseyName}
+                                        onChange={handleInputChange}
+                                        placeholder="e.g. SHARMA"
+                                        maxLength={15}
+                                        className={`w-full bg-coal-light px-4 py-3 font-body text-cream placeholder:text-dust/50 border uppercase ${errors.jerseyName ? "border-ember" : "border-cream/10"
+                                            } focus:border-gold focus:outline-none transition-colors`}
+                                    />
+                                    {errors.jerseyName && (
+                                        <p className="error-message font-body text-sm text-ember mt-2">
+                                            {errors.jerseyName}
+                                        </p>
+                                    )}
+                                    <p className="font-body text-xs text-dust mt-1">
+                                        Max 15 characters
+                                    </p>
+                                </div>
+
+                                {/* Jersey Number */}
+                                <div>
+                                    <label
+                                        htmlFor="jerseyNumber"
+                                        className="block font-body text-sm text-cream mb-2"
+                                    >
+                                        Jersey Number <span className="text-ember">*</span>
+                                    </label>
+                                    <input
+                                        type="text"
+                                        id="jerseyNumber"
+                                        name="jerseyNumber"
+                                        value={formData.jerseyNumber}
+                                        onChange={handleInputChange}
+                                        placeholder="e.g. 7"
+                                        maxLength={2}
+                                        className={`w-full bg-coal-light px-4 py-3 font-body text-cream placeholder:text-dust/50 border text-center ${errors.jerseyNumber ? "border-ember" : "border-cream/10"
+                                            } focus:border-gold focus:outline-none transition-colors`}
+                                    />
+                                    {errors.jerseyNumber && (
+                                        <p className="error-message font-body text-sm text-ember mt-2">
+                                            {errors.jerseyNumber}
+                                        </p>
+                                    )}
+                                    <p className="font-body text-xs text-dust mt-1">
+                                        1-99
+                                    </p>
+                                </div>
+                            </div>
+
 
                             {/* Email */}
                             <div>
@@ -547,8 +686,8 @@ export default function JerseyPage() {
                                                 setErrors((prev) => ({ ...prev, size: undefined }));
                                             }}
                                             className={`w-12 h-12 font-display text-sm transition-all ${formData.size === size
-                                                    ? "bg-gold text-coal"
-                                                    : "bg-coal-light text-cream-dim hover:bg-coal-light/80 hover:text-cream"
+                                                ? "bg-gold text-coal"
+                                                : "bg-coal-light text-cream-dim hover:bg-coal-light/80 hover:text-cream"
                                                 }`}
                                         >
                                             {size}

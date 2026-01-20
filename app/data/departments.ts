@@ -25,6 +25,25 @@ export interface Department {
 
 export const departments: Department[] = [
     {
+        name: "First Year",
+        shortName: "FY",
+        slug: "fy",
+        teams: [
+            {
+                name: "Rookie Risers",
+                shortName: "RR",
+                color: "#9333EA",
+                players: [],
+            },
+            {
+                name: "Fresh Force",
+                shortName: "FF",
+                color: "#7C3AED",
+                players: [],
+            },
+        ],
+    },
+    {
         name: "Computer Engineering",
         shortName: "COMP",
         slug: "comp",

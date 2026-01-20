@@ -109,7 +109,7 @@ export default function HeroSection() {
                             }`}
                     >
                         <span className="font-body text-xs md:text-sm text-dust tracking-[0.3em] uppercase">
-                            College Sports Fest • 2026
+                            DIT Pimpri Sports Fest • 2026
                         </span>
                     </div>
 
@@ -185,10 +185,10 @@ export default function HeroSection() {
                                 }`}
                         >
                             <a
-                                href="#teams"
+                                href="/sports"
                                 className="group inline-flex items-center justify-center font-display text-sm md:text-base px-7 py-3.5 bg-cream text-coal hover:bg-gold hover:text-coal transition-all duration-300 tracking-wider"
                             >
-                                VIEW TEAMS
+                                VIEW SPORTS
                                 <svg
                                     className="ml-2.5 w-4 h-4 transition-transform duration-300 group-hover:translate-x-1.5"
                                     fill="none"
@@ -281,7 +281,7 @@ export default function HeroSection() {
                     className="font-body text-xs text-dust tracking-[0.4em] uppercase"
                     style={{ writingMode: "vertical-rl" }}
                 >
-                    January 2026 • Victory Awaits
+                    January 2026 • DIT Pimpri
                 </span>
             </div>
         </section>

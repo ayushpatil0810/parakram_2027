@@ -80,8 +80,9 @@ export default function AboutSection() {
                     {/* Body Text - Ragged right, not perfectly justified */}
                     <div className="lg:col-span-5 lg:col-start-8 space-y-6">
                         <p className="animate-on-scroll opacity-0 font-body text-lg text-cream-dim leading-relaxed">
-                            Since 2018, Parakram has been the battleground where college sports
-                            legends are born. Not just an event—it's a crucible of ambition,
+                            Since 2018, Parakram has been the flagship sports fest of
+                            Dr. D. Y. Patil Institute of Technology, Pimpri—the battleground
+                            where legends are born. Not just an event; it's a crucible of ambition,
                             sweat, and unrelenting spirit.
                         </p>
 

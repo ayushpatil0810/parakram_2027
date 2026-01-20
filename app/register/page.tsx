@@ -10,11 +10,15 @@ import Footer from "@/app/components/Footer";
 type Gender = "male" | "female" | "other";
 type Role = "player" | "captain";
 
+type YearOfStudy = "2nd" | "3rd" | "4th";
+
 interface FormData {
     fullName: string;
     email: string;
     phone: string;
     gender: Gender | "";
+    department: string;
+    yearOfStudy: YearOfStudy | "";
     sport: string;
     role: Role | "";
 }
@@ -60,6 +64,8 @@ export default function RegisterPage() {
         email: "",
         phone: "",
         gender: "",
+        department: "",
+        yearOfStudy: "",
         sport: "",
         role: "",
     });
@@ -96,6 +102,15 @@ export default function RegisterPage() {
 
         if (!formData.gender) {
             newErrors.gender = "Please select your gender";
+        }
+
+        if (!formData.department) {
+            newErrors.department = "Please select your department";
+        }
+
+        // Year of study is required unless First Year department
+        if (formData.department !== "fy" && !formData.yearOfStudy) {
+            newErrors.yearOfStudy = "Please select your year of study";
         }
 
         if (!formData.sport) {
@@ -635,7 +650,67 @@ export default function RegisterPage() {
                                 )}
                             </div>
 
-                            {/* Sport */}
+                            {/* Department */}
+                            <div>
+                                <label className="block font-body text-sm text-cream mb-2">
+                                    Department *
+                                </label>
+                                <select
+                                    value={formData.department}
+                                    onChange={(e) => {
+                                        handleInputChange("department", e.target.value);
+                                        // Reset year of study when changing department
+                                        if (e.target.value === "fy") {
+                                            setFormData(prev => ({ ...prev, yearOfStudy: "" }));
+                                        }
+                                    }}
+                                    className={`w-full bg-coal-light border ${errors.department ? "border-ember" : "border-cream/20"
+                                        } text-cream font-body px-4 py-3 focus:outline-none focus:border-ember transition-colors appearance-none cursor-pointer`}
+                                >
+                                    <option value="">Select your department</option>
+                                    {departments.map((dept) => (
+                                        <option key={dept.slug} value={dept.slug}>
+                                            {dept.name}
+                                        </option>
+                                    ))}
+                                </select>
+                                {errors.department && (
+                                    <p className="font-body text-xs text-ember mt-2">{errors.department}</p>
+                                )}
+                            </div>
+
+                            {/* Year of Study - Hidden for First Year */}
+                            {formData.department && formData.department !== "fy" && (
+                                <div>
+                                    <label className="block font-body text-sm text-cream mb-2">
+                                        Year of Study *
+                                    </label>
+                                    <div className="flex gap-4">
+                                        {[
+                                            { value: "2nd", label: "2nd Year" },
+                                            { value: "3rd", label: "3rd Year" },
+                                            { value: "4th", label: "4th Year" },
+                                        ].map((option) => (
+                                            <button
+                                                key={option.value}
+                                                type="button"
+                                                onClick={() => handleInputChange("yearOfStudy", option.value)}
+                                                className={`flex-1 px-4 py-3 border font-body text-sm transition-all duration-200 ${formData.yearOfStudy === option.value
+                                                    ? "border-ember bg-ember/10 text-cream"
+                                                    : "border-cream/20 text-cream-dim hover:border-cream/40"
+                                                    }`}
+                                            >
+                                                {option.label}
+                                            </button>
+                                        ))}
+                                    </div>
+                                    {errors.yearOfStudy && (
+                                        <p className="font-body text-xs text-ember mt-2">{errors.yearOfStudy}</p>
+                                    )}
+                                </div>
+                            )}
+
+
                             <div>
                                 <label className="block font-body text-sm text-cream mb-2">
                                     Sport *
