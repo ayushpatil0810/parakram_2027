@@ -223,5 +223,5 @@ export function getScreenshotUrl(screenshotId: string): string {
         return "";
     }
 
-    return storage.getFileView(BUCKETS.PAYMENT_SCREENSHOTS, screenshotId).href;
+    return storage.getFileView(BUCKETS.PAYMENT_SCREENSHOTS, screenshotId);
 }
