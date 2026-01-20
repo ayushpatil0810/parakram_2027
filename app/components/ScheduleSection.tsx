@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 const matches = [
     {
         id: 1,
-        date: "JAN 15",
+        date: "FEB 15",
         day: "Wednesday",
         time: "09:00 AM",
         team1: "Thunder Bolts",
@@ -16,7 +16,7 @@ const matches = [
     },
     {
         id: 2,
-        date: "JAN 15",
+        date: "FEB 15",
         day: "Wednesday",
         time: "02:00 PM",
         team1: "Storm Raiders",
@@ -27,7 +27,7 @@ const matches = [
     },
     {
         id: 3,
-        date: "JAN 16",
+        date: "FEB 16",
         day: "Thursday",
         time: "09:00 AM",
         team1: "Iron Wolves",
@@ -38,7 +38,7 @@ const matches = [
     },
     {
         id: 4,
-        date: "JAN 17",
+        date: "FEB 17",
         day: "Friday",
         time: "10:00 AM",
         team1: "TBD",
@@ -49,7 +49,7 @@ const matches = [
     },
     {
         id: 5,
-        date: "JAN 18",
+        date: "FEB 18",
         day: "Saturday",
         time: "10:00 AM",
         team1: "TBD",

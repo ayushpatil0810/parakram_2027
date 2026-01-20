@@ -45,9 +45,9 @@ export default function Navigation() {
     }, []);
 
     const navLinks = [
-        { label: "About", href: "#about" },
+        { label: "About", href: "/#about" },
         { label: "Sports", href: "/sports" },
-        { label: "Schedule", href: "#schedule" },
+        { label: "Schedule", href: "/#schedule" },
     ];
 
     return (
@@ -61,7 +61,7 @@ export default function Navigation() {
                 <div className="flex items-center justify-between px-6 md:px-12 lg:px-20">
                     {/* Logo */}
                     <a
-                        href="#"
+                        href="/"
                         className="font-display text-2xl md:text-3xl text-cream tracking-wider hover:text-ember transition-colors z-50"
                         onClick={closeMenu}
                     >

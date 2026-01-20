@@ -281,7 +281,7 @@ export default function HeroSection() {
                     className="font-body text-xs text-dust tracking-[0.4em] uppercase"
                     style={{ writingMode: "vertical-rl" }}
                 >
-                    January 2026 • DIT Pimpri
+                    February 2026 • DIT Pimpri
                 </span>
             </div>
         </section>

@@ -334,7 +334,7 @@ export default function JerseyPage() {
                     </p>
                 </div>
 
-                <div className="grid lg:grid-cols-2 gap-12 lg:gap-16">
+                <div className="grid lg:grid-cols-2 gap-8 lg:gap-16">
                     {/* Left: Payment Instructions */}
                     <div>
                         {/* Step 1: Payment */}
@@ -348,7 +348,7 @@ export default function JerseyPage() {
                                 </h2>
                             </div>
 
-                            <div className="bg-coal-light p-6">
+                            <div className="bg-coal-light p-4 sm:p-6">
                                 <div className="flex items-center justify-between mb-6">
                                     <div>
                                         <p className="font-body text-sm text-dust mb-1">Amount</p>
