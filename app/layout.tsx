@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import "./festival.css";
+import "./motion.css";
+import { PageReady } from "./components/MatchLink";
 
 const anton = localFont({
   src: "../node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2",
@@ -19,6 +21,6 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return <html lang="en" className={anton.variable + " " + dm.variable}>
-    <body>{children}</body>
+    <body><PageReady/>{children}</body>
   </html>;
 }

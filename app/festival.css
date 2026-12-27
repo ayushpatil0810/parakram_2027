@@ -61,10 +61,10 @@ html:has(dialog[open]) {overflow:hidden}
 .opener {position:relative; isolation:isolate;background:var(--ink);color:var(--paper);--strip:clamp(60px,7.8svh,96px)}
 .poster {
   height:max(660px,100svh);position:relative; overflow:clip;isolation:isolate;
-  background:#0936ec url(/posters/sky.webp) center top / 100% 100% no-repeat;touch-action:pan-y;--dx:0px;--dy:0px;
+  background:#0936ec;touch-action:pan-y;--dx:0px;--dy:0px;
 }
 .sky {z-index:-3;object-fit:fill;pointer-events:none}
-.poster::before {
+.scene::before {
   content:"";position:absolute;inset:0;z-index:-1;
   background:linear-gradient(0deg,#041333a6,transparent 27%),radial-gradient(ellipse 37% 40% at 10% 75%,#031448cd,transparent),radial-gradient(ellipse 28% 25% at 92% 84%,#031448af,transparent);
 }
@@ -73,7 +73,7 @@ html:has(dialog[open]) {overflow:hidden}
   mix-blend-mode:multiply;pointer-events:none;z-index:4;
 }
 .title-block {position:absolute;top:17%;height:32%;width:89%;left:5.5%;translate:calc(var(--dx) * -.32) calc(var(--dy) * -.32);transition:translate .55s ease-out}
-.word {width:100%;height:100%;transform:skew(-7deg);animation:press .8s var(--ease)}
+.word {width:100%;height:100%;transform:skew(-7deg);overflow:visible}
 .year {
   position:absolute;right:1.2%;top:83%;width:21%;color:var(--lime);rotate:-11deg;
   filter:drop-shadow(2px 3px 0 #0927b4);animation:ink-in .9s var(--ease);
@@ -81,7 +81,7 @@ html:has(dialog[open]) {overflow:hidden}
 .player {
   position:absolute; top:28%; left:52%; width:min(47vw,77svh);
   translate:calc(-50% + var(--dx)) var(--dy); transition:translate .38s ease-out;
-  animation:jump .85s var(--ease);
+
 }
 .player > img {width:100%;pointer-events:none;user-select:none}
 .player.smash,.player.six {top:34%;width:min(39vw,62svh);left:50%}
@@ -96,7 +96,7 @@ html:has(dialog[open]) {overflow:hidden}
   margin:0 0 12px; font:400 clamp(35px,min(3.6vw,5.7svh),80px)/1.04 var(--anton);
   text-transform:uppercase;transform:skew(-5deg);transform-origin:bottom;
 }
-.poster-copy .action {background:var(--paper);margin-top:24px}
+.poster-copy .action {background:var(--paper);margin-top:24px;text-shadow:none}
 .poster-copy .action:hover,.switcher .round:hover {color:var(--ink);background:var(--lime)}
 .switcher {right:var(--edge);gap:18px;text-shadow:0 1px 8px #00133d}
 .switcher .round {background:var(--paper)}
@@ -109,15 +109,13 @@ html:has(dialog[open]) {overflow:hidden}
 .tape-track,.tape-track div,.tape a {display:flex;align-items:center;width:max-content;height:100%}
 .tape-track {animation:run 65s linear infinite}
 .tape-track div {flex-shrink:0}
-.tape:is(:hover,:focus-within,[data-paused=true]) .tape-track {animation-play-state:paused}
+.tape[data-paused=true] .tape-track,.tape-track:is(:hover,:focus-within) {animation-play-state:paused}
 .tape a {text-transform:uppercase; font:clamp(25px,2.2vw,48px)/1 var(--anton);transform:skew(-5deg)}
 .tape a:hover {text-decoration:underline;text-underline-offset:4px}
 .tape svg {margin:0 2.6vw}
 .tape button {position:absolute;right:1.9%;top:0;height:100%;background:var(--lime);padding:0 14px}
 .tape button svg {margin:0}
-@keyframes press {from {scale:1 1.22;transform:translateY(8%) skew(-15deg)}}
 @keyframes ink-in {0%,34% {clip-path:inset(0 100% 0 0)}100% {clip-path:inset(0)}}
-@keyframes jump {from {transform:translate(-4%,40%) rotate(-12deg)}}
 @keyframes run {to {transform:translateX(-50%)}}
 
 .hotspot {position:absolute;top:0;left:0;width:18%;aspect-ratio:1;border-radius:50%;cursor:crosshair!important}
@@ -141,12 +139,6 @@ html:has(dialog[open]) {overflow:hidden}
 .display em {font-style:normal;display:inline-block;transform:skew(-8deg);color:var(--lime)}
 .about,.fixture,.lineup,.detail,.studio {display:grid;align-items:center;gap:6vw;padding:8vw var(--edge);grid-template-columns:1fr 1fr}
 .about,.archive {background:var(--ink);color:var(--paper)}
-.about .print {
-  position:relative;overflow:clip;background:url(/posters/sky.webp) center/cover;
-  height:min(48vw,740px);rotate:-5deg;margin:0 3vw;
-}
-.about img {width:88%;position:absolute;top:6%;left:6%;transition:scale .7s var(--ease)}
-.about .print:hover img {scale:1.07}
 .about p,.fixture p,.detail p,.waiting p,.customize p {font-size:clamp(17px,1.45vw,26px);max-width:40ch;line-height:1.55;margin:26px 0;font-weight:550}
 .fixture {background:var(--blue);color:var(--paper)}
 .fixture .display {font-size:clamp(60px,8.4vw,164px)}
@@ -162,7 +154,7 @@ html:has(dialog[open]) {overflow:hidden}
 .archive details[open] .expand-mark path:last-child {display:none}
 .archive details[open] summary,.archive summary:hover {color:var(--lime)}
 .archive p {margin:16px 0;font-size:18px;line-height:1.7}
-.lineup {padding-block:5vw 7vw;grid-template-columns:4fr 6fr;align-items:start}
+.lineup {position:relative;padding-block:5vw 7vw;grid-template-columns:4fr 6fr;align-items:start}
 .lineup .action {margin-top:42px;background:var(--ink);color:var(--lime)}
 .lineup .action:hover {background:var(--blue);color:var(--paper)}
 .pick,.sub-nav a,.list a {display:flex;align-items:center;gap:16px}
@@ -185,8 +177,8 @@ html:has(dialog[open]) {overflow:hidden}
 .waiting .action:hover,.about .action:hover {background:var(--lime);color:var(--ink)}
 .studio {padding-block:5vw}
 .preview {background:url(/posters/sky.webp) center/cover;padding:3vw}
-.preview svg {width:100%;height:min(36vw,640px);rotate:-6deg;transition:rotate .45s var(--ease)}
-.preview:hover svg {rotate:0deg}
+.hanger svg {width:100%;height:min(36vw,640px);rotate:-6deg;transition:rotate .45s var(--ease)}
+.preview:hover .hanger svg {rotate:0deg}
 .customize h1 {font-size:clamp(50px,6vw,115px)}
 .inputs {display:grid;grid-template-columns:2fr 1fr;gap:20px}
 .studio label,.studio legend {font-size:14px;font-weight:850;text-transform:uppercase}
@@ -195,14 +187,6 @@ html:has(dialog[open]) {overflow:hidden}
 .studio fieldset {margin:24px 0}
 .studio fieldset button {margin:14px 18px 0 4px;border-radius:50%;width:42px;height:42px}
 .studio fieldset [aria-pressed=true] {outline:2px solid;outline-offset:4px}
-@media (prefers-reduced-motion:no-preference) {
-  .inside {animation:cut .56s var(--ease)}
-  @keyframes cut {from {clip-path:polygon(0 0,100% 0,100% 15%,0 30%)}to {clip-path:polygon(0 0,100% 0,100% 100%,0 115%)}}
-  @supports (animation-timeline:view()) {
-    .about .print {animation:uncrop linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
-    @keyframes uncrop {from {rotate:7deg;translate:0 15%;clip-path:inset(20% 0)}to {clip-path:inset(0)}}
-  }
-}
 @media (max-aspect-ratio: 5/4) {
   .player {width:60vw;top:32%;left:55%}
   .player.smash,.player.six {width:53vw;top:35%}
@@ -226,10 +210,6 @@ html:has(dialog[open]) {overflow:hidden}
 
   .lineup .display {font-size:clamp(54px,10vw,80px)}
   .lineup .action {margin-top:24px}
-  .about .print {height:86vw;max-height:480px}
-  .about img {max-width:400px}
-  .about br {display:none}
-  .about em {margin-left:.15em}
   .about p,.fixture p,.detail p,.waiting p {max-width:55ch}
   .list span {font-size:14px;max-width:47%}
   .list a {gap:8px}
@@ -239,7 +219,7 @@ html:has(dialog[open]) {overflow:hidden}
   .site-foot .round {order:-1}
   .site-foot span,.site-foot a:first-child {order:-1}
   .site-foot a:nth-child(3) {margin-left:0}
-  .preview svg {height:42svh}
+  .hanger svg {height:42svh}
   .studio {padding-top:24px}
   .sub-nav a {font-size:13px;gap:6px}
   .detail {padding-top:24px}
@@ -249,7 +229,7 @@ html:has(dialog[open]) {overflow:hidden}
   .opener {--strip:54px}
   .poster {height:max(690px,100svh)}
   .sky {object-position:33% center}
-  .poster::before {background:linear-gradient(0deg,#05142d 0%,#04132ccc 23%,transparent 43%)}
+  .scene::before {background:linear-gradient(0deg,#05142d 0%,#04132ccc 23%,transparent 43%)}
   .title-block {top:max(100px,14%);height:clamp(102px,30vw,20svh);width:90%;left:5%}
   .year {width:34%;top:88%;right:0}
   .player {top:34%;width:min(94vw,66svh);left:59%}

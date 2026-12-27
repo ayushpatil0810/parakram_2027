@@ -1,24 +1,35 @@
-import Link from "next/link";
-import Image from "next/image";
+import Link from "@/app/components/MatchLink";
+import { PaperShower } from "./components/FieldEffects";
 import HeroSection from "./components/HeroSection";
 import Footer from "./components/Footer";
 import { Arrow, Cross } from "./components/Graphics";
 import { departments } from "./data/departments";
 import { pastWinners } from "./data/archive";
+import { sports } from "./data/sports";
+import Sticker from "./components/Sticker";
 
 export default function Home() {
   return <div className="fest" id="top">
     <main>
       <HeroSection/>
       <section className="about" id="about">
-        <div className="print">
-          <Image alt="A badminton player leaping for a smash" src="/posters/smash.webp" unoptimized width={1024} height={1536}/>
+        <div className="terrace" data-field="">
+          <div className="crowd"/>
+          <h2 className="display"><span>Khel.</span> <em>Dil se.</em></h2>
+          <PaperShower onEntry/>
         </div>
-        <div>
-          <h2 className="display">Khel.<br/><em>Dil se.</em></h2>
+        <div className="manifesto">
           <p>Every year since 2018, Parakram has turned DIT Pimpri into one big inter-department rivalry. For 2027, we’re playing eight sports, from the first raid on the kabaddi mat to the last move on the chessboard.</p>
           <Link href="/sports" className="action">All eight sports <Arrow angle={-45}/></Link>
         </div>
+        <nav className="fan" aria-label="Explore all sports">
+          {sports.map(sport =>
+            <Link key={sport.slug} href={"/sports/"+sport.slug}>
+              <Sticker slug={sport.slug}/>
+              <strong>{sport.name}</strong>
+            </Link>
+          )}
+        </nav>
       </section>
       <section id="schedule" className="fixture">
         <h2 className="display">Schedule</h2>

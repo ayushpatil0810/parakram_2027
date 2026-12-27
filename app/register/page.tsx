@@ -1,6 +1,6 @@
 import Inside from "../components/Inside";
 import { Arrow } from "../components/Graphics";
-import Link from "next/link";
+import Link from "@/app/components/MatchLink";
 
 export const metadata = { title: "Registration" };
 

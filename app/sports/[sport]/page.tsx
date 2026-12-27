@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/app/components/MatchLink";
 import { notFound } from "next/navigation";
 import Inside from "../../components/Inside";
 import Sticker from "../../components/Sticker";

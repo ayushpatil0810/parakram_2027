@@ -13,9 +13,9 @@ Visit [localhost:3000](http://localhost:3000). Run `npm run lint` and `npm run b
 
 ## Explore
 
-- Switch athletes using the poster arrows, a horizontal swipe or arrow keys while a poster control has focus. Select the orange basketball to play Keep It Up. Only the personal best is stored in this browser.
+- Switch athletes using the poster arrows, a horizontal swipe or arrow keys while a poster control has focus. Flick the orange smiley to scatter confetti. Select the basketball to play Keep It Up. Only the personal best is stored in this browser.
 - Open `/sports` to browse the eight sports or get a random suggestion. The department links at `/#teams` lead to the previous edition’s team names.
-- Use `/jersey` to export a transparent 1200 × 1440 PNG. Names and numbers stay in the browser.
+- Drag the jersey or use the flip button on `/jersey`. Export either side as a transparent 1200 × 1440 PNG. Names and numbers stay in the browser.
 
 ## Update the event
 

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/app/components/MatchLink";
 import Inside from "./components/Inside";
 
 export default function NotFound() {

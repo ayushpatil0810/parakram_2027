@@ -1,0 +1,338 @@
+/* Each edition of the poster is a separate layer. The old print stays under
+   a torn edge until the new colour and player have covered it. */
+.scene, .scene::after, .pen-trail, .shower {
+  position:absolute; inset:0; width:100%; height:100%;
+}
+.scene {
+  isolation:isolate;
+  background:#0c3ed9 url(/posters/sky.webp) center / 100% 100%;
+}
+.scene[data-scene="smash"] {background-color:#ff470d; --echo:#ffb800}
+.scene[data-scene="six"] {background-color:#4825b4; --echo:#fa548d}
+.scene:not([data-scene="dunk"]) {background-image:none}
+.scene:not([data-scene="dunk"]) .sky {filter:grayscale(1);mix-blend-mode:luminosity}
+.scene::after {
+  content:""; background:var(--wash);pointer-events:none;z-index:-2;
+}
+[data-scene="smash"] {--wash:linear-gradient(#a6210e88,#ff420d61 55%,#f6590a00)}
+[data-scene="six"] {--wash:linear-gradient(#4e03aeaa,#6e1bd860 65%,#440cf800)}
+.pen-trail,.shower {pointer-events:none;z-index:2;color:var(--lime)}
+.shower {z-index:7}
+.underprint {
+  position:absolute;inset:0;z-index:-1;mask-size:cover;
+  background:radial-gradient(#030b23 1.1px,transparent 1.45px) 0 0 / 5px 5px, var(--echo,#ff5f1f);
+  transform-origin:50% 60%;
+  transform:translate(calc(3% - var(--dx) * .53),calc(1.5% - var(--dy))) rotate(2.6deg);
+  transition:transform .65s var(--ease);
+}
+.scene .player > img {filter:drop-shadow(-3px 1px 0 var(--paper))}
+.scene .impact {filter:drop-shadow(1px 1px 0 #141933)}
+.smash .impact {left:11%;top:-1%}
+.six .impact {left:84%;top:-4%;rotate:70deg}
+.scene .swish {bottom:42%}
+.scene .six .swish,.scene .smash .swish {bottom:36%}
+.badge {
+  position:absolute; z-index:5; left:70%; top:61%;
+  width:clamp(86px,min(8.2vw,13svh),180px);
+  aspect-ratio:1;touch-action:none;user-select:none;border-radius:50%;
+  filter:drop-shadow(1px 6px 6px #080f3833);
+  font:400 16px/1 var(--anton);
+}
+.fest .badge {cursor:grab}
+.fest .badge:active {cursor:grabbing}
+.badge svg {rotate:13deg;transition:rotate .55s var(--ease),scale .45s var(--ease)}
+.badge:hover svg {rotate:-17deg;scale:1.16}
+.badge:active svg {scale:.9}
+.seal-type {transform-origin:center}
+.switcher b {font-weight:400}
+@media(max-aspect-ratio:5/4) {
+  .badge {top:47%;left:78%;width:12vw}
+}
+@media(max-width:700px),(max-aspect-ratio:4/5) {
+  .badge {top:44%;left:74%;width:clamp(66px,19vw,118px)}
+  .scene .six .impact {left:78%;top:-3%}
+  .underprint {transform:translate(4%,2%) rotate(3deg)}
+  .scene .player .swish {bottom:44%}
+  .poster:has([data-scene="smash"].current) .badge {top:36%;left:68%}
+  .poster:has([data-scene="six"].current) .badge {top:52%;left:77%}
+}
+@media(min-aspect-ratio:2/1) {
+  .year {width:min(19%,34svh)}
+  .badge {left:64%;top:52%}
+}
+
+@media(prefers-reduced-motion:no-preference) {
+  .scene.leaving {animation:pull .76s ease-out forwards;pointer-events:none}
+  .poster[data-direction="-1"] {--tear:tear-left;--kick:-1}
+  .poster:not([data-direction="0"]) .current {
+    animation:var(--tear, tear-right) .7s cubic-bezier(.65,0,.24,1) both;
+  }
+  .poster:not([data-direction="0"]) .current::before {
+    animation:ink-flood .76s ease-out;
+  }
+  @keyframes tear-right {
+    from {clip-path:polygon(100% 0,101.0% 0%,103.6% 8%,104.0% 11%,102.8% 12%,106.8% 18%,108.7% 24%,110.0% 25%,111.2% 32%,112.5% 36%,116.8% 37%,115.1% 44%,116.8% 48%,116.3% 50%,119.9% 59%,117.2% 60%,123.1% 69%,123.6% 73%,126.0% 78%,127.4% 79%,128.5% 86%,130.1% 91%,129.2% 92%,133.0% 100%,100% 100%)}
+    to {clip-path:polygon(100% 0,-34.0% 0%,-31.4% 8%,-31.0% 11%,-32.2% 12%,-28.2% 18%,-26.3% 24%,-25.0% 25%,-23.8% 32%,-22.5% 36%,-18.2% 37%,-19.9% 44%,-18.2% 48%,-18.7% 50%,-15.1% 59%,-17.8% 60%,-11.9% 69%,-11.4% 73%,-9.0% 78%,-7.6% 79%,-6.5% 86%,-4.9% 91%,-5.8% 92%,-2.0% 100%,100% 100%)}
+  }
+  @keyframes tear-left {
+    from {clip-path:polygon(0% 0,-1.0% 0%,-3.6% 8%,-4.0% 11%,-2.8% 12%,-6.8% 18%,-8.7% 24%,-10.0% 25%,-11.2% 32%,-12.5% 36%,-16.8% 37%,-15.1% 44%,-16.8% 48%,-16.3% 50%,-19.9% 59%,-17.2% 60%,-23.1% 69%,-23.6% 73%,-26.0% 78%,-27.4% 79%,-28.5% 86%,-30.1% 91%,-29.2% 92%,-33.0% 100%,0% 100%)}
+    to {clip-path:polygon(0% 0,134.0% 0%,131.4% 8%,131.0% 11%,132.2% 12%,128.2% 18%,126.3% 24%,125.0% 25%,123.8% 32%,122.5% 36%,118.2% 37%,119.9% 44%,118.2% 48%,118.7% 50%,115.1% 59%,117.8% 60%,111.9% 69%,111.4% 73%,109.0% 78%,107.6% 79%,106.5% 86%,104.9% 91%,105.8% 92%,102.0% 100%,0% 100%)}
+  }
+  @keyframes pull {
+    to {transform:translateX(calc(-14% * var(--kick,1))) scale(1.24) rotate(-4deg)}
+  }
+  @keyframes ink-flood {
+    0%,25% {background-color:var(--lime)}
+    to {background-color:transparent}
+  }
+  .word path {
+    transform-box:fill-box;transform-origin:bottom;
+    animation:letter .83s cubic-bezier(.17,.9,.21,1) backwards;
+  }
+  .word path:nth-child(1) {animation-delay:0ms}
+  .word path:nth-child(2) {animation-delay:42ms}
+  .word path:nth-child(3) {animation-delay:84ms}
+  .word path:nth-child(4) {animation-delay:126ms}
+  .word path:nth-child(5) {animation-delay:168ms}
+  .word path:nth-child(6) {animation-delay:210ms}
+  .word path:nth-child(7) {animation-delay:252ms}
+  .word path:nth-child(8) {animation-delay:294ms}
+  @keyframes letter {
+    0% {translate:-7% 66%;scale:.54 .14;opacity:0}
+    24% {opacity:1}
+    58% {scale:1.01 1.085;translate:0 0}
+    77% {scale:1 .975}
+    to {scale:1}
+  }
+  .player {animation:take-off 1.06s cubic-bezier(.14,.86,.24,1) both}
+  .underprint {animation:register-ink 1.3s var(--ease) backwards}
+  @keyframes take-off {
+    from {transform:translate(calc(29% * var(--kick,1)),83%) rotate(17deg)}
+    62% {transform:translate(-1%,-1.5%) rotate(-1deg)}
+  }
+  @keyframes register-ink {
+    0%,28% {translate:25% 12%;rotate:13deg}
+    55% {translate:6% 4%;rotate:3deg}
+  }
+  .year {animation:ink-in 1.2s var(--ease)}
+  .scene .swish {animation:slash 1.38s var(--ease)}
+  @keyframes slash {
+    0%,45% {clip-path:inset(0 100% 0 0)}
+    72% {clip-path:inset(0)}
+  }
+  .badge {animation:stick 1.06s var(--ease)}
+  @keyframes stick {
+    0%,42% {scale:2.14;opacity:0;rotate:65deg}
+    64% {scale:.91;opacity:1;rotate:-13deg}
+    84% {scale:1.025;rotate:3deg}
+    to {scale:1;opacity:1;rotate:0deg}
+  }
+  .seal-type {animation:spin-type 24s linear infinite}
+  .badge:hover .seal-type {animation-play-state:paused}
+  @keyframes spin-type {to {rotate:360deg}}
+  .switcher b {animation:count .45s var(--ease)}
+  @keyframes count {from {translate:0 90%;opacity:0}}
+  .switcher .round:hover svg {animation:advance .5s var(--ease)}
+  .switcher .round:first-child:hover svg {--sign:-1}
+  @keyframes advance {
+    45% {translate:calc(45% * var(--sign,1));opacity:0}
+    46% {translate:calc(-45% * var(--sign,1));opacity:0}
+  }
+  .poster-copy,.switcher {animation:slide-up .8s .29s var(--ease) backwards}
+  @keyframes slide-up {from {translate:0 42px;opacity:0}}
+  .tape {animation:tape-on .98s var(--ease) backwards}
+  @keyframes tape-on {from {translate:-100% 50%;rotate:-8deg}}
+}
+
+
+/* The cup comes up out of the black paper, then the eight stickers
+   spread into individual sport links. No wheel or touch interception. */
+.opener {z-index:1}
+.about {display:block;padding:0 0 6vw}
+.terrace {
+  position:relative;
+  height:clamp(500px,82svh,65vw);
+  isolation:isolate;overflow:clip;
+}
+.crowd {
+  position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(transparent 40%,#0c101791 70%,var(--ink)),
+             url(/posters/cup.webp) center top/cover;
+}
+.terrace .display {
+  position:absolute;bottom:6%;width:100%;padding:0 var(--edge);
+  font-size:19.5vw;line-height:1;
+  display:flex;justify-content:space-between;align-items:flex-end;
+  transform:skew(-6deg);
+}
+.terrace .display span {color:var(--paper)}
+.terrace .display em {transform:none}
+.manifesto {display:flex;justify-content:space-between;align-items:center;gap:40px;padding:1vw var(--edge) 4vw}
+.manifesto p {max-width:56ch;margin:0}
+.fan {
+  display:grid;grid-template-columns:repeat(8,1fr);
+  align-items:center; padding:2vw var(--edge);
+  gap:1vw;perspective:1200px;
+}
+.fan a {
+  display:grid;justify-items:center;gap:1.4vw;
+  font:400 clamp(14px,1.7vw,32px)/1.25 var(--anton);text-transform:uppercase;
+  text-align:center;min-width:0;
+}
+.fan a strong {font-weight:400}
+.fan .decal {width:92%;rotate:var(--slant);transition:transform .4s var(--ease)}
+.fan a:nth-child(1) {--slant:-14deg;--spread:350%}
+.fan a:nth-child(2) {--slant:12deg;--spread:250%}
+.fan a:nth-child(3) {--slant:-6deg;--spread:150%}
+.fan a:nth-child(4) {--slant:13deg;--spread:50%}
+.fan a:nth-child(5) {--slant:-11deg;--spread:-50%}
+.fan a:nth-child(6) {--slant:7deg;--spread:-150%}
+.fan a:nth-child(7) {--slant:-13deg;--spread:-250%}
+.fan a:nth-child(8) {--slant:10deg;--spread:-350%}
+.fan a:is(:hover,:focus-visible) {color:var(--lime);z-index:1}
+.fan a:is(:hover,:focus-visible) .decal {transform:translateY(-18%) rotate(calc(-1 * var(--slant))) scale(1.36)}
+@media(max-width:900px){
+  .terrace {height:64svh;min-height:395px}
+  .manifesto {display:grid;gap:22px;padding-block:12px 44px}
+  .fan {grid-template-columns:repeat(4,1fr);gap:26px 3vw;padding-bottom:36px;align-items:start}
+  .fan a {--spread:0%!important;gap:12px;font-size:clamp(14px,3.6vw,24px)}
+  .fan .decal {max-width:132px}
+}
+
+/* All scroll states also have a fully visible resting layout. */
+@supports (animation-timeline:view()) {
+  @media(prefers-reduced-motion:no-preference) {
+    .poster {view-timeline:--opening}
+    .terrace {view-timeline:--crowd}
+    .fan {view-timeline:--deck}
+    .poster .title-block {
+      animation:flyby linear both;
+      animation-timeline:--opening;
+      animation-range:exit 0% exit 66%;
+    }
+    .poster .player {
+      animation:take-off 1.06s cubic-bezier(.14,.86,.24,1) both, leap linear both;
+      animation-timeline:auto,--opening;
+      animation-range:normal,exit 0% exit 95%;
+      transform-origin:50% 22%;
+    }
+    @keyframes flyby {
+      to {transform:scale(1.9) rotate(-13deg) translateY(-20%)}
+    }
+    @keyframes leap {to {scale:1.64;rotate:10deg}}
+    .terrace .display > * {
+      animation:chant linear both;
+      animation-timeline:--crowd;
+      animation-range:entry 12% entry 95%;
+    }
+    .terrace .display em {--approach:102%}
+    @keyframes chant {from {translate:var(--approach,-102%) 28%;rotate:8deg}}
+    .crowd {
+      transform-origin:center top;
+      animation:lift-cup linear both;
+      animation-timeline:--crowd;
+      animation-range:entry 0% exit 100%;
+    }
+    @keyframes lift-cup {
+      from {scale:1.78;rotate:0deg;filter:contrast(1.6)}
+      48% {scale:1;rotate:0deg;filter:contrast(1)}
+      to {scale:1.16}
+    }
+    .fan a {
+      animation:deal linear both;
+      animation-timeline:--deck;
+      animation-range:entry 0% cover 34%;
+    }
+    .fan:focus-within a {animation:none}
+    @keyframes deal {
+      from {transform:translateX(var(--spread)) translateY(65%) rotate(-28deg) rotateY(80deg);opacity:0}
+      42% {opacity:1}
+      88% {transform:translateY(-8%) rotate(4deg)}
+      to {transform:none}
+    }
+    .fixture .display,.archive h2 {
+      transform-origin:left center;
+      animation:stretch linear both;
+      animation-timeline:view();
+      animation-range:entry 0% cover 30%;
+    }
+    @keyframes stretch {from {transform:scaleX(.54) skew(-21deg);letter-spacing:.16em}}
+  }
+}
+
+/* Route snapshots are painted on different layers. The sticker travels
+   between the directory and detail view above the diagonal sweep. */
+@media(prefers-reduced-motion:no-preference) {
+  ::view-transition-group(*) {animation-duration:.63s;animation-timing-function:cubic-bezier(.71,0,.19,1)}
+  ::view-transition-old(root) {animation:fold-away .61s cubic-bezier(.55,0,.3,1) both}
+  ::view-transition-new(root) {animation:cut-in .61s cubic-bezier(.6,0,.2,1) both}
+  ::view-transition-image-pair(root) {isolation:isolate;background:#d1ff22}
+  ::view-transition-old(root),::view-transition-new(root) {mix-blend-mode:normal}
+  @keyframes fold-away {
+    from {clip-path:polygon(0 0,135% 0,100% 100%,0 100%)}
+    to {clip-path:polygon(0 0,0 0,-35% 100%,0 100%);transform:scale(.88) rotate(-4deg)}
+  }
+  @keyframes cut-in {
+    from {clip-path:polygon(130% 0,130% 0,130% 100%,100% 100%);transform:scale(1.1) translateX(12%)}
+    to {clip-path:polygon(0 0,130% 0,130% 100%,-30% 100%);transform:none}
+  }
+  .inside .decal,.fan a:is(:focus,:active) .decal {view-transition-name:sport-decal}
+  .inside .mast {view-transition-name:header}
+  .mobile-menu[open] {animation:menu-sweep .48s var(--ease)}
+  @keyframes menu-sweep {from {clip-path:polygon(0% 0%,100% 0%,100% 0%,0 -50%)} to {clip-path:polygon(0 0,100% 0,100% 150%,0 100%)}}
+  .mobile-menu[open] nav a,.inside .list a {
+    animation:enter-row .67s var(--ease) backwards;
+  }
+  :is(.mobile-menu[open] nav,.inside .list) a:nth-child(2) {animation-delay:48ms}
+  :is(.mobile-menu[open] nav,.inside .list) a:nth-child(3) {animation-delay:96ms}
+  :is(.mobile-menu[open] nav,.inside .list) a:nth-child(4) {animation-delay:144ms}
+  :is(.mobile-menu[open] nav,.inside .list) a:nth-child(5) {animation-delay:192ms}
+  :is(.mobile-menu[open] nav,.inside .list) a:nth-child(6) {animation-delay:240ms}
+  :is(.mobile-menu[open] nav,.inside .list) a:nth-child(7) {animation-delay:288ms}
+  :is(.mobile-menu[open] nav,.inside .list) a:nth-child(8) {animation-delay:336ms}
+  @keyframes enter-row {from {transform:translateX(17%) skew(-14deg);clip-path:inset(0 100% 0 0)}to {clip-path:inset(0)}}
+  .archive details[open] p {animation:slide-up .4s var(--ease)}
+  .expand-mark {transition:rotate .38s var(--ease)}
+  .archive details[open] .expand-mark {rotate:180deg}
+  .arcade[open] {animation:stamp .48s var(--ease)}
+  .hanger svg {animation:hang .5s var(--ease)}
+  @keyframes hang {
+    from {scale:.89;clip-path:polygon(0 0,100% 0,100% 20%,0 0)}
+    60% {scale:1.025;clip-path:polygon(0 0,100% 0,100% 125%,0 100%)}
+    to {scale:1;clip-path:polygon(0 0,100% 0,100% 125%,0 100%)}
+  }
+}
+@media(prefers-reduced-motion: reduce) {
+  .pen-trail,.shower,.badge {display:none}
+  .fan a:is(:hover,:focus-visible) .decal {transform:none}
+}
+
+.preview {position:relative;perspective:1050px;overflow:clip;isolation:isolate}
+.hanger {
+  display:grid;transform-style:preserve-3d;
+  touch-action:pan-y;user-select:none;cursor:grab;
+  transform:rotateY(calc(var(--face,0deg) + var(--turn,0deg)));
+  transition:transform .78s cubic-bezier(.25,.95,.3,1.08);
+}
+.hanger[data-front=true] {--face:180deg}
+.hanger:active {cursor:grabbing;transition-duration:.1s}
+.hanger svg {grid-area:1/1;backface-visibility:hidden;pointer-events:none}
+.hanger .front {transform:rotateY(180deg)}
+.preview .flip {
+  position:relative;z-index:1;margin:20px auto 0;
+  background:var(--paper);color:var(--ink);
+  font-size:13px;gap:10px;height:44px;
+}
+.preview .flip:hover {color:var(--ink);background:var(--lime)}
+@media(max-width:800px){
+  .preview {padding:24px 12px 16px}
+  .hanger svg {height:min(37svh,83vw)}
+}
+@media(prefers-reduced-motion:reduce){
+  .hanger {--turn:0deg!important}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .pick {animation:slide-up .48s var(--ease)}
+  .tape-track:has(a:focus-visible) {animation:none}
+  .tape button:focus-visible {outline-offset:-5px}
+}

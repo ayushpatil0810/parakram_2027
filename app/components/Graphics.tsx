@@ -1,3 +1,5 @@
+import { useId } from "react";
+
 export function Arrow({ angle = 0 }: { angle?: number }) {
   return <svg aria-hidden="true" style={{ transform: "rotate("+angle+"deg)" }} width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3"><path d="M2 12h19M12 3l9 9-9 9"/></svg>;
 }
@@ -31,12 +33,13 @@ export function Masthead() {
 }
 
 export function Year() {
+  const two = useId();
   return <svg className="year" aria-hidden="true" viewBox="0 0 314 156" fill="currentColor">
-    <defs><path id="two" d="M6 41Q19 12 56 4Q86-1 80 26Q76 44 33 82Q67 71 83 76L77 80L79 82Q38 92 12 105L4 99L6 94L2 93Q62 36 62 21Q34 26 16 48Z"/></defs>
+    <defs><path id={two} d="M6 41Q19 12 56 4Q86-1 80 26Q76 44 33 82Q67 71 83 76L77 80L79 82Q38 92 12 105L4 99L6 94L2 93Q62 36 62 21Q34 26 16 48Z"/></defs>
     <g transform="skewX(-7) translate(13 8)">
-      <use href="#two"/>
+      <use href={"#"+two}/>
       <path fillRule="evenodd" d="M127 3Q155-1 150 33Q143 83 107 101Q72 116 77 73Q80 33 113 11L124 12ZM132 18Q112 27 99 62Q84 106 111 76Q132 46 132 18"/>
-      <use href="#two" x="143" y="1"/>
+      <use href={"#"+two} x="143" y="1"/>
       <path d="M219 16Q254 6 297 8L302 17L298 20L300 22Q259 65 242 107L231 104L232 100L226 99Q238 63 271 25L221 33L223 29L216 32Z"/>
     </g>
     <path d="M2 134Q137 99 299 116L280 119L309 123Q134 119 7 147L20 141L1 143ZM90 147Q183 126 264 133Q167 136 85 153Z"/>

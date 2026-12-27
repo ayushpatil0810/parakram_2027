@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/app/components/MatchLink";
 import { Arrow, Crest } from "./Graphics";
 
 export default function Footer() {
