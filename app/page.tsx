@@ -1,21 +1,47 @@
-import Navigation from "./components/Navigation";
+import Link from "next/link";
+import Image from "next/image";
 import HeroSection from "./components/HeroSection";
-import AboutSection from "./components/AboutSection";
-import PastWinnersSection from "./components/PastWinnersSection";
-import ScheduleSection from "./components/ScheduleSection";
 import Footer from "./components/Footer";
+import { Arrow, Cross } from "./components/Graphics";
+import { departments } from "./data/departments";
+import { pastWinners } from "./data/archive";
 
 export default function Home() {
-  return (
-    <>
-      <Navigation />
-      <main>
-        <HeroSection />
-        <AboutSection />
-        <PastWinnersSection />
-        <ScheduleSection />
-      </main>
-      <Footer />
-    </>
-  );
+  return <div className="fest" id="top">
+    <main>
+      <HeroSection/>
+      <section className="about" id="about">
+        <div className="print">
+          <Image alt="A badminton player leaping for a smash" src="/posters/smash.webp" unoptimized width={1024} height={1536}/>
+        </div>
+        <div>
+          <h2 className="display">Khel.<br/><em>Dil se.</em></h2>
+          <p>Every year since 2018, Parakram has turned DIT Pimpri into one big inter-department rivalry. For 2027, we’re playing eight sports, from the first raid on the kabaddi mat to the last move on the chessboard.</p>
+          <Link href="/sports" className="action">All eight sports <Arrow angle={-45}/></Link>
+        </div>
+      </section>
+      <section id="schedule" className="fixture">
+        <h2 className="display">Schedule</h2>
+        <div><p>Match dates and venues are still being decided. The 2027 fixtures will appear here once confirmed.</p>
+          <Link className="action" href="/register">Registration <Arrow angle={-45}/></Link>
+        </div>
+      </section>
+      <section className="lineup departments" id="teams">
+        <h2 className="display">Find your <br/>side<span>.</span></h2>
+        <div className="list">
+          {departments.map(d => <Link href={"/teams/"+d.slug} key={d.slug}>
+            <strong>{d.shortName}</strong><span>{d.name}</span><Arrow angle={-45}/>
+          </Link>)}
+        </div>
+      </section>
+      <section className="archive">
+        <h2 className="display">Past winners</h2>
+        {pastWinners.map(w => <details key={w.year} name="archive">
+          <summary>{w.year} <strong>{w.team}</strong><Cross/></summary>
+          <p>{w.department} · Captain {w.captain}<br/>{w.score} against {w.runnerUp} · {w.highlight}</p>
+        </details>)}
+      </section>
+    </main>
+    <Footer/>
+  </div>;
 }

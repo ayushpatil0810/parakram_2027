@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
@@ -35,42 +35,40 @@ export default function AdminDashboard() {
                 router.push("/admin");
                 return;
             }
-            setAdminName(user.name);
-            setIsLoading(false);
+            setAdminName(user.name || "Admin");
         }
         checkAuth();
     }, [router]);
 
     // Load data based on active tab
-    const loadData = useCallback(async () => {
-        setIsLoading(true);
-        try {
-            if (activeTab === "participants") {
-                if (searchQuery) {
-                    const results = await searchParticipants(searchQuery);
-                    setParticipants(results);
-                } else {
-                    const results = await getAllParticipants();
-                    setParticipants(results);
-                }
-            } else if (activeTab === "teams") {
-                const results = await getAllTeams();
-                setTeams(results);
-            } else if (activeTab === "orders") {
-                const results = await getAllOrders();
-                setOrders(results);
-            }
-        } catch (error) {
-            console.error("Failed to load data:", error);
-        }
-        setIsLoading(false);
-    }, [activeTab, searchQuery]);
-
     useEffect(() => {
-        if (adminName) {
-            loadData();
+        if (!adminName) return;
+        let cancelled = false;
+
+        async function loadData() {
+            try {
+                if (activeTab === "participants") {
+                    const results = searchQuery
+                        ? await searchParticipants(searchQuery)
+                        : await getAllParticipants();
+                    if (!cancelled) setParticipants(results);
+                } else if (activeTab === "teams") {
+                    const results = await getAllTeams();
+                    if (!cancelled) setTeams(results);
+                } else {
+                    const results = await getAllOrders();
+                    if (!cancelled) setOrders(results);
+                }
+            } catch (error) {
+                console.error("Failed to load data:", error);
+            } finally {
+                if (!cancelled) setIsLoading(false);
+            }
         }
-    }, [activeTab, adminName, loadData]);
+
+        loadData();
+        return () => { cancelled = true; };
+    }, [activeTab, adminName, searchQuery]);
 
     const handleSearch = async () => {
         if (activeTab === "participants") {
@@ -150,7 +148,10 @@ export default function AdminDashboard() {
                     {(["participants", "teams", "orders"] as Tab[]).map((tab) => (
                         <button
                             key={tab}
-                            onClick={() => setActiveTab(tab)}
+                            onClick={() => {
+                                if (tab !== activeTab) setIsLoading(true);
+                                setActiveTab(tab);
+                            }}
                             className={`font-body text-sm py-3 px-4 border-b-2 transition-colors ${activeTab === tab
                                     ? "border-ember text-cream"
                                     : "border-transparent text-dust hover:text-cream"
@@ -167,7 +168,10 @@ export default function AdminDashboard() {
                         <input
                             type="text"
                             value={searchQuery}
-                            onChange={(e) => setSearchQuery(e.target.value)}
+                            onChange={(e) => {
+                                setIsLoading(true);
+                                setSearchQuery(e.target.value);
+                            }}
                             onKeyDown={(e) => e.key === "Enter" && handleSearch()}
                             placeholder="Search by ID (PKM26-XXXXX) or name..."
                             className="flex-1 bg-coal-light border border-cream/20 text-cream font-body px-4 py-3 focus:outline-none focus:border-ember transition-colors"

@@ -1,36 +1,25 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Parakram 2027
 
-## Getting Started
+DIT Pimpri’s inter-department sports festival. The public experience runs entirely in the browser with Next.js, React and TypeScript.
 
-First, run the development server:
+## Run locally
 
-```bash
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Visit [localhost:3000](http://localhost:3000). Run `npm run lint` and `npm run build` before releasing. The public pages work without environment variables. The existing admin tools still require [Appwrite configuration](docs/APPWRITE_SETUP.md).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Explore
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Switch athletes using the poster arrows, a horizontal swipe or arrow keys while a poster control has focus. Select the orange basketball to play Keep It Up. Only the personal best is stored in this browser.
+- Open `/sports` to browse the eight sports or get a random suggestion. The department links at `/#teams` lead to the previous edition’s team names.
+- Use `/jersey` to export a transparent 1200 × 1440 PNG. Names and numbers stay in the browser.
 
-## Learn More
+## Update the event
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Edit `app/data/sports.ts` and `app/data/departments.ts` for lineup and team changes. The sticker sheet follows the sports array order.
+- Keep the schedule in `app/page.tsx` and the registration status in `app/register/page.tsx` current. The historical archive in `app/data/archive.ts` came from the 2026 site and ends in 2025. Verify it with organizers before publication.
+- The 2027 frontend does not collect registrations, orders or payments. The previous edition’s services and ID configuration remain in the repository. Review them before reconnecting live forms.
+- Original artwork lives in [public/posters](public/posters). The [artwork prompts](docs/ARTWORK.md) document the generated illustrations. They depict imagined players and venues.
