@@ -16,11 +16,11 @@ const dm = localFont({
 
 export const metadata: Metadata = {
   title: { default: "Parakram 2027 | DIT Pimpri Sports Fest", template: "%s | Parakram 2027" },
-  description: "Explore eight sports, department teams and the jersey studio for DIT Pimpri’s inter-department sports festival in Pune.",
+  description: "Explore 11 sports, department teams and the jersey studio for DIT Pimpri’s inter-department sports festival in Pune.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return <html lang="en" className={anton.variable + " " + dm.variable}>
+  return <html lang="en" data-scroll-behavior="smooth" className={anton.variable + " " + dm.variable}>
     <body><PageReady/>{children}</body>
   </html>;
 }

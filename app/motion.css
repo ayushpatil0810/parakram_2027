@@ -7,15 +7,15 @@
   isolation:isolate;
   background:#0c3ed9 url(/posters/sky.webp) center / 100% 100%;
 }
-.scene[data-scene="smash"] {background-color:#ff470d; --echo:#ffb800}
-.scene[data-scene="six"] {background-color:#4825b4; --echo:#fa548d}
-.scene:not([data-scene="dunk"]) {background-image:none}
-.scene:not([data-scene="dunk"]) .sky {filter:grayscale(1);mix-blend-mode:luminosity}
+.scene[data-scene="raid"] {background-color:#ff470d; --echo:#ffb800}
+.scene[data-scene="pull"] {background-color:#4825b4; --echo:#fa548d}
+.scene:not([data-scene="six"]) {background-image:none}
+.scene:not([data-scene="six"]) .sky {filter:grayscale(1);mix-blend-mode:luminosity}
 .scene::after {
   content:""; background:var(--wash);pointer-events:none;z-index:-2;
 }
-[data-scene="smash"] {--wash:linear-gradient(#a6210e88,#ff420d61 55%,#f6590a00)}
-[data-scene="six"] {--wash:linear-gradient(#4e03aeaa,#6e1bd860 65%,#440cf800)}
+[data-scene="raid"] {--wash:linear-gradient(#a6210e88,#ff420d61 55%,#f6590a00)}
+[data-scene="pull"] {--wash:linear-gradient(#4e03aeaa,#6e1bd860 65%,#440cf800)}
 .pen-trail,.shower {pointer-events:none;z-index:2;color:var(--lime)}
 .shower {z-index:7}
 .underprint {
@@ -27,10 +27,18 @@
 }
 .scene .player > img {filter:drop-shadow(-3px 1px 0 var(--paper))}
 .scene .impact {filter:drop-shadow(1px 1px 0 #141933)}
-.smash .impact {left:11%;top:-1%}
+.player:is(.raid,.pull) {left:51%;top:34%;width:max(344px,52svh)}
+.player.pull {width:max(376px,57svh)}
+.raid .impact,.pull .impact {left:15%;top:0}
+.scene .player.raid .swish {width:62%;bottom:29%;right:-3%}
+.scene .player.pull .swish {width:62%;bottom:34%;right:-3%}
+@media(max-width:800px),(max-aspect-ratio:4/5) {
+  .player:is(.raid,.pull) {left:50%;width:max(280px,clamp(42svh,86vw,51svh));top:35%}
+  .scene .player.pull .swish {right:0;bottom:39%}
+}
 .six .impact {left:84%;top:-4%;rotate:70deg}
 .scene .swish {bottom:42%}
-.scene .six .swish,.scene .smash .swish {bottom:36%}
+.scene .six .swish {bottom:36%}
 .badge {
   position:absolute; z-index:5; left:70%; top:61%;
   width:clamp(86px,min(8.2vw,13svh),180px);
@@ -47,14 +55,15 @@
 .switcher b {font-weight:400}
 @media(max-aspect-ratio:5/4) {
   .badge {top:47%;left:78%;width:12vw}
+  .poster:has([data-scene="pull"].current) .badge {top:61%;left:82%}
 }
 @media(max-width:700px),(max-aspect-ratio:4/5) {
   .badge {top:44%;left:74%;width:clamp(66px,19vw,118px)}
   .scene .six .impact {left:78%;top:-3%}
   .underprint {transform:translate(4%,2%) rotate(3deg)}
   .scene .player .swish {bottom:44%}
-  .poster:has([data-scene="smash"].current) .badge {top:36%;left:68%}
-  .poster:has([data-scene="six"].current) .badge {top:52%;left:77%}
+  .poster:has([data-scene="raid"].current) .badge {top:39%;left:77%}
+  .poster:has([data-scene="pull"].current) .badge {top:59%;left:78%}
 }
 @media(min-aspect-ratio:2/1) {
   .year {width:min(19%,34svh)}
@@ -145,7 +154,7 @@
 }
 
 
-/* The cup comes up out of the black paper, then the eight stickers
+/* The cup comes up out of the black paper, then the sport stickers
    spread into individual sport links. No wheel or touch interception. */
 .opener {z-index:1}
 .about {display:block;padding:0 0 6vw}
@@ -170,36 +179,46 @@
 .manifesto {display:flex;justify-content:space-between;align-items:center;gap:40px;padding:1vw var(--edge) 4vw}
 .manifesto p {max-width:56ch;margin:0}
 .fan {
-  display:grid;grid-template-columns:repeat(8,1fr);
+  display:grid;grid-template-columns:repeat(11,1fr);
   align-items:center; padding:2vw var(--edge);
   gap:1vw;perspective:1200px;
 }
 .fan a {
-  display:grid;justify-items:center;gap:1.4vw;
-  font:400 clamp(14px,1.7vw,32px)/1.25 var(--anton);text-transform:uppercase;
+  display:grid;justify-items:center;gap:1.4vw;white-space:nowrap;
+  font:400 clamp(14px,1.4vw,32px)/1.25 var(--anton);text-transform:uppercase;
   text-align:center;min-width:0;
 }
 .fan a strong {font-weight:400}
 .fan .decal {width:92%;rotate:var(--slant);transition:transform .4s var(--ease)}
-.fan a:nth-child(1) {--slant:-14deg;--spread:350%}
-.fan a:nth-child(2) {--slant:12deg;--spread:250%}
-.fan a:nth-child(3) {--slant:-6deg;--spread:150%}
-.fan a:nth-child(4) {--slant:13deg;--spread:50%}
-.fan a:nth-child(5) {--slant:-11deg;--spread:-50%}
-.fan a:nth-child(6) {--slant:7deg;--spread:-150%}
-.fan a:nth-child(7) {--slant:-13deg;--spread:-250%}
-.fan a:nth-child(8) {--slant:10deg;--spread:-350%}
+.fan a:nth-child(1) {--slant:-14deg;--spread:500%}
+.fan a:nth-child(2) {--slant:12deg;--spread:400%}
+.fan a:nth-child(3) {--slant:-6deg;--spread:300%}
+.fan a:nth-child(4) {--slant:13deg;--spread:200%}
+.fan a:nth-child(5) {--slant:-11deg;--spread:100%}
+.fan a:nth-child(6) {--slant:7deg;--spread:0%}
+.fan a:nth-child(7) {--slant:-13deg;--spread:-100%}
+.fan a:nth-child(8) {--slant:10deg;--spread:-200%}
+.fan a:nth-child(9) {--slant:-6deg;--spread:-300%}
+.fan a:nth-child(10) {--slant:11deg;--spread:-400%}
+.fan a:nth-child(11) {--slant:-12deg;--spread:-500%}
 .fan a:is(:hover,:focus-visible) {color:var(--lime);z-index:1}
 .fan a:is(:hover,:focus-visible) .decal {transform:translateY(-18%) rotate(calc(-1 * var(--slant))) scale(1.36)}
-@media(max-width:900px){
+@media(max-width:1024px){
   .terrace {height:64svh;min-height:395px}
   .manifesto {display:grid;gap:22px;padding-block:12px 44px}
-  .fan {grid-template-columns:repeat(4,1fr);gap:26px 3vw;padding-bottom:36px;align-items:start}
-  .fan a {--spread:0%!important;gap:12px;font-size:clamp(14px,3.6vw,24px)}
+  .fan {grid-template-columns:repeat(8,1fr);gap:26px 3vw;padding-bottom:36px;align-items:start}
+  .fan a {grid-column:span 2}
+  .fan a:nth-child(9) {grid-column:2 / span 2}
+  .fan a {--spread:0%!important;gap:12px;font-size:clamp(13px,3.5vw,22px)}
   .fan .decal {max-width:132px}
 }
 
 /* All scroll states also have a fully visible resting layout. */
+@media(max-width:520px) {
+  .fan {grid-template-columns:repeat(6,1fr)}
+  .fan a:nth-child(9) {grid-column:span 2}
+  .fan a:nth-child(10) {grid-column:2 / span 2}
+}
 @supports (animation-timeline:view()) {
   @media(prefers-reduced-motion:no-preference) {
     .poster {view-timeline:--opening}
@@ -291,9 +310,6 @@
   :is(.mobile-menu[open] nav,.inside .list) a:nth-child(7) {animation-delay:288ms}
   :is(.mobile-menu[open] nav,.inside .list) a:nth-child(8) {animation-delay:336ms}
   @keyframes enter-row {from {transform:translateX(17%) skew(-14deg);clip-path:inset(0 100% 0 0)}to {clip-path:inset(0)}}
-  .archive details[open] p {animation:slide-up .4s var(--ease)}
-  .expand-mark {transition:rotate .38s var(--ease)}
-  .archive details[open] .expand-mark {rotate:180deg}
   .arcade[open] {animation:stamp .48s var(--ease)}
   .hanger svg {animation:hang .5s var(--ease)}
   @keyframes hang {

@@ -1,82 +1,21 @@
-/**
- * Sports Data
- * Configuration for all available sports in Parakram
- */
-
 export interface Sport {
-    name: string;
-    slug: string;
-    teamSize: number;
-    icon: string; // Emoji for simplicity
-    isTeamSport: boolean; // true for team sports, false for individual
-    roles: string[]; // Sport-specific player roles
+  name: string;
+  slug: string;
+  eligibility: "Boys & Girls" | "Boys only" | "Girls only";
 }
 
 export const sports: Sport[] = [
-    {
-        name: "Cricket",
-        slug: "cricket",
-        teamSize: 11,
-        icon: "🏏",
-        isTeamSport: true,
-        roles: ["Batsman", "Bowler", "All-rounder", "Wicketkeeper"],
-    },
-    {
-        name: "Football",
-        slug: "football",
-        teamSize: 11,
-        icon: "⚽",
-        isTeamSport: true,
-        roles: ["Goalkeeper", "Defender", "Midfielder", "Forward"],
-    },
-    {
-        name: "Kabaddi",
-        slug: "kabaddi",
-        teamSize: 7,
-        icon: "🤼",
-        isTeamSport: true,
-        roles: ["Raider", "Defender", "All-rounder"],
-    },
-    {
-        name: "Badminton",
-        slug: "badminton",
-        teamSize: 2,
-        icon: "🏸",
-        isTeamSport: false,
-        roles: ["Singles", "Doubles"],
-    },
-    {
-        name: "Table Tennis",
-        slug: "table-tennis",
-        teamSize: 2,
-        icon: "🏓",
-        isTeamSport: false,
-        roles: ["Singles", "Doubles"],
-    },
-    {
-        name: "Chess",
-        slug: "chess",
-        teamSize: 1,
-        icon: "♟️",
-        isTeamSport: false,
-        roles: ["Player"],
-    },
-    {
-        name: "Volleyball",
-        slug: "volleyball",
-        teamSize: 6,
-        icon: "🏐",
-        isTeamSport: true,
-        roles: ["Setter", "Spiker", "Libero", "Blocker"],
-    },
-    {
-        name: "Basketball",
-        slug: "basketball",
-        teamSize: 5,
-        icon: "🏀",
-        isTeamSport: true,
-        roles: ["Point Guard", "Shooting Guard", "Center", "Forward"],
-    },
+  { name: "Cricket", slug: "cricket", eligibility: "Boys & Girls" },
+  { name: "Football", slug: "football", eligibility: "Boys only" },
+  { name: "Kabaddi", slug: "kabaddi", eligibility: "Boys only" },
+  { name: "Basketball", slug: "basketball", eligibility: "Boys & Girls" },
+  { name: "Volleyball", slug: "volleyball", eligibility: "Boys only" },
+  { name: "Throwball", slug: "throwball", eligibility: "Girls only" },
+  { name: "Tug of War", slug: "tug-of-war", eligibility: "Boys & Girls" },
+  { name: "Badminton", slug: "badminton", eligibility: "Boys & Girls" },
+  { name: "Carrom", slug: "carrom", eligibility: "Boys & Girls" },
+  { name: "Chess", slug: "chess", eligibility: "Boys & Girls" },
+  { name: "Table Tennis", slug: "table-tennis", eligibility: "Boys & Girls" },
 ];
 
 export function getSportBySlug(slug: string): Sport | undefined {

@@ -1,5 +1,6 @@
 import Link from "@/app/components/MatchLink";
 import { notFound } from "next/navigation";
+import KeepUp from "../../components/KeepUp";
 import Inside from "../../components/Inside";
 import Sticker from "../../components/Sticker";
 import { Arrow } from "../../components/Graphics";
@@ -16,6 +17,9 @@ const chants: Record<string,string> = {
   badminton: "A drop at the net. A smash down the line. Make them cover every inch.",
   "table-tennis": "Read the spin before you swing.",
   chess: "A quiet room. A ticking clock. Find the move they missed.",
+  throwball: "Catch it clean. Send it into the gap before they reset.",
+  "tug-of-war": "Dig in your heels. Wait for the call. Pull as one.",
+  carrom: "The queen is in. Can you find the cover?",
   volleyball: "Three touches to turn a save into a spike.",
   basketball: "Call the screen, cut to the rim and beat the buzzer.",
 };
@@ -30,10 +34,10 @@ export default async function SportPage({params}: {params: Promise<{sport:string
       <div><h1 className="display">{sport.name}</h1><p>{chants[sport.slug]}</p></div>
       <div className="facts">
         <Sticker slug={sport.slug}/>
-        <h2>{sport.isTeamSport ? sport.teamSize + " a side" : sport.teamSize === 1 ? "Individual" : "Singles & doubles"}</h2>
-        {sport.isTeamSport && <p>{sport.roles.join(" · ")}</p>}
+        <h2>{sport.eligibility}</h2>
         <p>DIT Pimpri, Pune<br/>2027 fixtures to be announced</p>
         <Link href="/register" className="action">Registration <Arrow angle={-45}/></Link>
+        {sport.slug === "basketball" && <KeepUp/>}
       </div>
     </section>
   </Inside>;

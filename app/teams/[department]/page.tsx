@@ -16,8 +16,8 @@ export default async function Teams({params}: {params: Promise<{department:strin
     <section className="detail">
       <div><h1 className="display">{dept.shortName}</h1><p>{dept.name}</p></div>
       <div className="facts">
-        <h2>{dept.teams.map(t => t.name).join(" / ")}</h2>
-        <p>These team names are from the previous edition. The 2027 squads will be announced after registration.</p>
+        <h2>2027 squads</h2>
+        <p>Team lists for {dept.shortName} will appear here once confirmed.</p>
         <Link href="/jersey" className="action">Jersey studio <Arrow angle={-45}/></Link>
       </div>
     </section>

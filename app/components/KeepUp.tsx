@@ -3,7 +3,7 @@
 import { Cross } from "./Graphics";
 import { useEffect, useRef, useState } from "react";
 
-// A small arcade game hidden in the basketball on the first poster.
+// A bonus challenge on the basketball detail page.
 export default function KeepUp() {
   const modal = useRef<HTMLDialogElement>(null);
   const court = useRef<HTMLDivElement>(null);
@@ -63,11 +63,11 @@ export default function KeepUp() {
   }
 
   return <>
-    <button className="hotspot" title="Play Keep It Up" aria-label="Play Keep It Up" onClick={() => {
+    <button className="practice" onClick={() => {
       reset();
       try { setBest(Number(localStorage.getItem("pk27-streak")) || 0); } catch { /* Session only */ }
       modal.current?.showModal();
-    }}/>
+    }}>Play Keep It Up</button>
     <dialog className="arcade" aria-label="Keep it up" ref={modal} onClose={stop}>
       <div className="scoreboard">
         <strong>Keep it up!</strong>

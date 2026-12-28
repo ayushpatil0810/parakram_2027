@@ -2,15 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "@/app/components/MatchLink";
-import { sports, type Sport } from "../data/sports";
+import { sports } from "../data/sports";
 import { Arrow, Spark } from "./Graphics";
 import Sticker from "./Sticker";
 import { burst, PaperShower, reducedMotion } from "./FieldEffects";
-
-function format(sport: Sport) {
-  if (sport.isTeamSport) return sport.teamSize + " a side";
-  return sport.teamSize === 1 ? "Individual" : "Singles & doubles";
-}
 
 export default function SportsIndex() {
   const [pick, setPick] = useState<number>();
@@ -57,7 +52,7 @@ export default function SportsIndex() {
     <div className="list" onMouseLeave={() => setHover(undefined)}>
       {sports.map((s,i) => <Link key={s.slug} href={"/sports/"+s.slug} className={i === selected ? "chosen" : ""}
         onMouseEnter={() => setHover(s.slug)} onFocus={() => setHover(s.slug)} onBlur={() => setHover(undefined)}>
-        <strong>{s.name}</strong><span>{format(s)}</span><Arrow angle={-45}/>
+        <strong>{s.name}</strong><span>{s.eligibility}</span><Arrow angle={-45}/>
       </Link>)}
     </div>
     <PaperShower/>

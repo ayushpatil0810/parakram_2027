@@ -10,5 +10,6 @@ Build the new 2027 edition of a college sports festival. The brief gives the des
 Inferred from the existing project, DIT Pimpri students in Pune explore their interdepartmental games, check fixtures, find their department, prepare to play and personalize jerseys. Support phones, desktops, keyboard access and reduced motion.
 
 ## Content boundaries
-The eight sports and department names come from the previous edition. Dates, fixtures, rosters, winners for 2026, 2027 sales and registration details are unconfirmed. Keep previews distinct from official submissions and preserve existing admin and Appwrite code.
-Confirmed for this release — DIT Pimpri, all eight existing sports, registration coming soon, dates and fixtures open.
+The 2027 lineup includes 11 sports and 10 departments at DIT Pimpri. The sports directory lists eligibility for boys and girls. The home posters feature cricket, kabaddi and girls’ tug of war. Past winners cover 2022 through 2026.
+
+Registration is coming soon. Dates, fixtures, team lists and jersey sales remain unconfirmed. Keep previews distinct from official submissions and preserve existing admin and Appwrite code.
