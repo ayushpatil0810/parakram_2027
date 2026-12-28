@@ -1,0 +1,111 @@
+/* Paper ticket tops peek out of the poster. The links themselves don't move
+   when the artwork lifts, keeping pointer and keyboard targets steady. */
+.opening-print {overflow:clip}
+.tickets {
+  --peek:clamp(52px,4.45vw,84px);
+  display:flex;position:absolute;bottom:0;left:0;right:0;
+  height:var(--peek);z-index:7;color:var(--ink);
+  isolation:isolate;padding-inline:.45vw;
+}
+.ticket {
+  container-type:inline-size;
+  flex:1;position:relative;min-width:0;
+  --turn:-4deg;--drop:4px;--paper-ink:var(--paper);
+  -webkit-tap-highlight-color:transparent;
+}
+.ticket:nth-child(2) {--turn:3deg;--drop:8px;--paper-ink:#ffa57d}
+.ticket:nth-child(3) {--turn:-5deg;--drop:0px}
+.ticket:nth-child(4) {--turn:2deg;--drop:-4px}
+.ticket:nth-child(5) {--turn:-3deg;--drop:2px;--paper-ink:#aaccff}
+.ticket:nth-child(6) {--turn:1deg;--drop:-7px}
+.ticket:nth-child(7) {--turn:-3deg;--drop:-3px}
+.ticket:nth-child(8) {--turn:4deg;--drop:3px;--paper-ink:#ffa57d}
+.ticket:nth-child(9) {--turn:-4deg;--drop:8px}
+.ticket:nth-child(10) {--turn:2deg;--drop:0px;--paper-ink:#aaccff}
+.ticket:nth-child(11) {--turn:-3deg;--drop:6px}
+.ticket[data-featured=true] {--paper-ink:var(--lime);z-index:2}
+.ticket[data-featured=true] .stock {translate:0 -12px}
+.ticket[data-featured=true] .ticket-title::after {
+  content:"";position:absolute;right:10%;top:27cqw;width:57%;height:4cqw;
+  background:var(--blue);rotate:-4deg;transform-origin:left;
+  clip-path:polygon(0 64%,78% 0,100% 30%,75% 42%,93% 63%,4% 100%);
+  animation:mark-ticket .38s var(--ease) both;
+}
+@keyframes mark-ticket {from {scale:0 1}}
+.stock {
+  width:104%;margin-left:-2%;position:relative;
+  color:var(--ink);background:var(--paper-ink);
+  transform-origin:50% 20%;rotate:var(--turn);
+  translate:0 var(--drop);
+  padding:9cqw 8cqw 7cqw;
+  box-shadow:0 8px 14px #0006;
+  transition:translate .46s cubic-bezier(.21,.93,.23,1.15),rotate .4s var(--ease),background-color .25s;
+}
+.stock::before {
+  content:"";position:absolute;inset:-3px 0 auto;height:4px;
+  background:linear-gradient(135deg,transparent 2px,var(--paper-ink) 2.3px) 0 0/6px 100% repeat-x;
+}
+.stock::after {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:url(/ink.png);mix-blend-mode:multiply;opacity:.14;
+}
+.ticket-title {display:flex;align-items:center;gap:6cqw;height:19cqw;white-space:nowrap}
+.ticket-title small {
+  font-size:10cqw;line-height:1;font-weight:1000;font-variant-numeric:tabular-nums;
+  transform:rotate(-90deg);letter-spacing:-.05em;
+}
+.ticket-title strong {font:400 16cqw/1 var(--anton);text-transform:uppercase;letter-spacing:-.02em}
+.ticket:is(:nth-child(4),:nth-child(5),:nth-child(6),:nth-child(7),:nth-child(8)) strong {font-size:14cqw}
+.ticket:last-child strong {font-size:13cqw}
+.ticket-art {
+  display:flex;align-items:flex-end;justify-content:space-between;position:relative;
+  margin-top:6cqw;padding-block:6cqw 7cqw;border-top:1.6px solid;border-bottom:1.6px dashed;
+}
+.ticket-art .decal {width:64cqw;animation:none;rotate:-9deg}
+.ticket-art svg {width:18cqw;height:18cqw}
+.stub {
+  display:flex;justify-content:space-between;align-items:center;gap:5cqw;
+  padding-top:6cqw;white-space:nowrap;font:400 10cqw/1 var(--anton);
+}
+.stub i {
+  height:12cqw;flex:1;
+  background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 3px,currentColor 3px 5px,transparent 5px 6px,currentColor 6px 7px,transparent 7px 10px);
+}
+@media(hover:hover) and (pointer:fine) {
+  .ticket:hover {z-index:5}
+  .ticket:hover .stock {translate:0 calc(var(--peek) - 100% - 6px);rotate:0deg}
+  .ticket:hover .decal {rotate:7deg}
+}
+.fest .ticket:focus-visible {z-index:5;outline:none}
+.fest .ticket:focus-visible .stock {
+  translate:0 calc(var(--peek) - 100% - 6px);rotate:0deg;
+  outline:3px solid var(--blue);outline-offset:-5px;
+}
+@media(max-width:1023px), (pointer:coarse) {
+  .tickets {
+    --peek:54px;
+    height:218px;align-items:flex-end;
+    overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
+    scroll-snap-type:x proximity;overscroll-behavior-x:contain;
+    pointer-events:none;padding-inline:7px;
+  }
+  .ticket {
+    height:var(--peek);flex:0 0 clamp(110px,29vw,128px);scroll-snap-align:center;
+    pointer-events:auto;
+  }
+  .ticket[data-featured=true] .stock {translate:0 -6px}
+  .ticket-title {height:23px}
+  .ticket[data-featured=true] .ticket-title::after {top:calc(8cqw + 23px)}
+}
+@media(prefers-reduced-motion:reduce) {
+  .ticket[data-featured=true] .ticket-title::after {animation:none}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .ticket {animation:deal-tickets .66s var(--ease) backwards}
+  .ticket:nth-child(even) {animation-delay:.08s}
+  .ticket:nth-child(3n) {animation-delay:.14s}
+  @keyframes deal-tickets {
+    from {translate:0 180%;rotate:-12deg}
+    65% {translate:0 -12%}
+  }
+}

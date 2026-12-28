@@ -4,8 +4,10 @@ import Image from "next/image";
 import Link from "@/app/components/MatchLink";
 import { useEffect, useRef, useState } from "react";
 import "./poster-reel.css";
+import Sticker from "./Sticker";
+import "./match-tickets.css";
 import { sports } from "../data/sports";
-import { Arrow, Masthead, Spark, Year } from "./Graphics";
+import { Arrow, Masthead, Year } from "./Graphics";
 import Navigation from "./Navigation";
 import Badge from "./Badge";
 import { PaperShower, PenTrail, reducedMotion } from "./FieldEffects";
@@ -41,9 +43,27 @@ function ThreeWayCut() {
   </div>;
 }
 
+function Tickets({featured}: {featured:string}) {
+  return <nav className="tickets" aria-label="Sports tickets" data-lenis-prevent-horizontal="">
+    {sports.map((sport,i) => <Link key={sport.slug} href={"/sports/"+sport.slug}
+      aria-label={sport.name} className="ticket" data-featured={sport.name===featured}>
+      <div className="stock">
+        <div className="ticket-title">
+          <small aria-hidden="true">{String(i+1).padStart(2,"0")}</small>
+          <strong>{sport.name}</strong>
+        </div>
+        <div className="ticket-art">
+          <Sticker slug={sport.slug}/>
+          <Arrow angle={-45}/>
+        </div>
+        <div aria-hidden="true" className="stub">PKM &rsquo;27<i/></div>
+      </div>
+    </Link>)}
+  </nav>;
+}
+
 export default function HeroSection() {
   const [{index,previous,direction,cut}, setPoster] = useState({index:0,previous:-1,direction:0,cut:false});
-  const [paused, pause] = useState(false);
   const [stopped, stop] = useState(false);
   const [visible, setVisible] = useState(false);
   const down = useRef<{x:number;y:number}|null>(null);
@@ -78,6 +98,7 @@ export default function HeroSection() {
   }
 
   return <section className="opener" aria-label="Festival posters">
+    <div className="opening-print">
     <div className="poster" data-field="" ref={stage} data-direction={direction} data-cut={cut}
       onPointerMove={e => {
         if (e.pointerType !== "mouse" || reducedMotion()) return;
@@ -114,6 +135,7 @@ export default function HeroSection() {
         </div>
       )}
       <ThreeWayCut/>
+      <canvas className="floodlights" aria-hidden="true"/>
       <PenTrail/>
       <Badge/>
       <PaperShower/>
@@ -143,15 +165,7 @@ export default function HeroSection() {
         <button className="round still-next" aria-label="Next poster" onClick={()=>move(1)}><Arrow/></button>
       </div>
     </div>
-    <div className="tape" data-paused={paused}>
-      <div className="tape-track">
-        {[0, 1, 2, 3].map(i => <div key={i} aria-hidden={i > 0}>{sports.map(s =>
-          <Link tabIndex={i ? -1 : 0} key={s.slug} href={"/sports/" + s.slug}><Spark/>{s.name}</Link>
-        )}</div>)}
-      </div>
-      <button onClick={() => pause(!paused)} aria-label={paused ? "Play sports ticker" : "Pause sports ticker"}>
-        <svg width="14" height="14" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d={paused ? "M1 0v12l10-6Z" : "M1 0h4v12H1ZM7 0h4v12H7Z"}/></svg>
-      </button>
+    <Tickets featured={active.name}/>
     </div>
   </section>;
 }

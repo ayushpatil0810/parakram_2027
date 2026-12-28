@@ -1,0 +1,28 @@
+.pati {
+  --enamel:#102649;
+  position:relative;isolation:isolate;width:min(100%,19em);
+  margin:1.75em 0 .65em;padding:1.08em 1.35em .85em;
+  font-weight:400;font-size:clamp(21px,2vw,38px);line-height:1.42;
+  color:var(--paper);background:var(--enamel);text-align:center;
+  border-radius:.25em;border:2px solid #081731;
+  outline:1.5px solid var(--paper);outline-offset:-.35em;
+  box-shadow:inset 0 2px 2px #ffffff45,inset 0 -4px 3px #050b18a8,0 .23em .42em #30190c28;
+  rotate:-1.6deg;
+}
+.pati::after {
+  position:absolute;content:"";inset:0;z-index:-1;
+  background:url(/ink.png);opacity:.12;mix-blend-mode:screen;
+}
+.pati span {display:block;text-wrap:balance}
+.pati i {
+  position:absolute;width:.32em;aspect-ratio:1;
+  background:linear-gradient(135deg,#fbedd4 15%,#968e7c 44%,#43382a 45% 58%,#e1d5bf 59%,#827668);
+  border-radius:50%;box-shadow:0 1px 2px #0009;
+}
+.pati i:first-child,.pati i:nth-child(2) {top:.64em}
+.pati i:nth-last-child(-n+2) {bottom:.64em}
+.pati i:first-child,.pati i:nth-last-child(2) {left:.64em}
+.pati i:nth-child(2),.pati i:last-child {right:.64em;rotate:75deg}
+@media(max-width:800px) {
+  .pati {font-size:clamp(17px,5vw,25px);margin:1.25em 0 1.5em;padding-inline:1.1em}
+}

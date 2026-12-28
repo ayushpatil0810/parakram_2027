@@ -1,0 +1,107 @@
+/* The extra scroll distance overlaps the crowd photo, leaving anchors in place. */
+.opening-print {position:relative}
+.floodlights {
+  position:absolute;inset:0;z-index:1;width:100%;height:100%;
+  pointer-events:none;opacity:0;transition:opacity .32s;
+}
+html.lenis,html.lenis body {height:auto}
+html.lenis {scroll-behavior:auto!important}
+.live .opener {
+  --flight:0;--lap:46svh;--rip:119%;
+  height:calc(max(660px,100svh) + var(--lap));margin-bottom:calc(-1 * var(--lap));
+  pointer-events:none;background:none;
+}
+.live .opening-print {position:sticky;top:0;pointer-events:auto;isolation:isolate}
+.live .poster .title-block {
+  animation:none;transform-origin:50% 60%;
+  transform:translateY(calc(-70% * var(--flight))) scale(calc(1 + var(--flight) * 2.2)) rotate(calc(-14deg * var(--flight)));
+}
+.live .poster .player {
+  animation:take-off 1.06s cubic-bezier(.14,.86,.24,1) both;
+  transform-origin:50% 25%;
+  scale:calc(1 + var(--flight) * 1.65);
+  rotate:calc(13deg * var(--flight));
+}
+.live .scene .sky {scale:calc(1 + var(--flight) * .48)}
+.live .poster .mast:not(:has(dialog[open],:focus-visible)) {translate:0 calc(-720% * var(--flight))}
+.live .poster .mast,.live .poster .reel,.live .poster .poster-copy {
+  opacity:clamp(0,2 - var(--flight) * 4,1);
+}
+.live .poster:focus-within :is(.mast,.reel,.poster-copy):has(:focus-visible) {opacity:1}
+.live .peeling .frames b {animation-play-state:paused}
+.live .peeling :is(.mast,.reel,.poster-copy) {pointer-events:none}
+.live .peeling .mast dialog[open] {pointer-events:auto}
+.live .peeling .mast:has(dialog[open]) {opacity:1}
+.live .opening-print::after {
+  content:"";position:absolute;inset:0;z-index:9;pointer-events:none;
+  background:var(--paper);
+  clip-path:polygon(0 0,8% 1%,12% 3%,18% 3%,28% 4%,39% 5%,53% 9%,58% 8%,61% 9%,69% 11%,77% 12%,86% 13%,94% 15%,100% 16%,100% 28%,0 43%);
+  translate:0 calc(var(--rip) - 18%);
+}
+.live .fan {position:relative;isolation:isolate}
+.live .fan a,.live .fan .decal {animation:none;transition:none}
+.live .fan a {position:static}
+.live .fan .decal {position:relative;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-drag:none}
+.live .fan a:is(:hover,:focus-visible) .decal {scale:1.16;transform:none}
+.live .fan a.grabbed {z-index:3}
+.live .fan .grabbed .decal {cursor:grabbing;scale:1.2}
+.fixture-title {position:relative}
+.fixture-title .display {font-size:min(8.4vw,170px)}
+.split-flap {
+  display:flex;gap:.5vw;width:fit-content;
+  margin:2vw 0 0 .25vw;transform:rotate(-4deg);perspective:720px;
+}
+.split-flap span {
+  display:block;position:relative;width:clamp(54px,7.4vw,150px);
+  background:var(--ink);color:var(--paper);border-radius:5%;text-align:center;
+  font:400 clamp(60px,8.2vw,166px)/1.23 var(--anton);
+  box-shadow:0 5px 0 #040c54,0 9px 16px #020c6a66;perspective:400px;
+}
+.split-flap b {font-weight:400;display:block}
+.split-flap span::after {content:"";position:absolute;inset:49% 0 auto;height:3px;background:var(--ink);box-shadow:0 1px 0 #ffffff45}
+.split-flap span:nth-child(n+3) {color:var(--lime)}
+.fixture-title .chalk {
+  position:absolute;width:54%;bottom:-11%;left:25%;
+  fill:none;stroke:var(--lime);stroke-width:7;stroke-dasharray:820;rotate:-6deg;pointer-events:none;
+}
+.live .megaphone b {animation:shout .38s var(--ease) both}
+@keyframes shout {
+  from {translate:-48% 64%;scale:.34;rotate:-35deg}
+  65% {translate:14% -6%;scale:1.16}
+}
+.live .megaphone:has(b)::before {
+  content:"";position:absolute;inset:0;background:inherit;
+  animation:rumble .18s linear 2;
+}
+@keyframes rumble {35% {translate:-4px 4px;rotate:-2deg} 75% {translate:4px -4px;rotate:2deg}}
+.live .trophy {animation:none;background:none;position:relative}
+.live .trophy > div {position:absolute;inset:0;background:url(/posters/stands.webp) right center/200% auto no-repeat}
+.trophy .bowl {clip-path:polygon(0 0,100% 0,100% 100%,69% 100%,69% 51%,31% 51%,31% 100%,0 100%)}
+.trophy .stem {clip-path:inset(50.7% 31% 27.5%)}
+.trophy .base {clip-path:inset(72.2% 31% 0)}
+.end-print {background:var(--ink);padding:6vw var(--edge) 0;color:var(--lime);touch-action:pan-y}
+.end-print svg {width:100%;height:18vw;display:block;overflow:visible}
+.end-print .word path {animation:none;transform-origin:50% 100%;transform-box:fill-box}
+.chaos {position:fixed;top:0;left:0;pointer-events:none;z-index:50}
+.chaos {width:100%;height:100%;overflow:clip;animation:chaos-out 4.2s both}
+.chaos .decal {position:absolute;left:0;top:0;width:clamp(64px,12vw,185px);animation:none;transition:none}
+@keyframes chaos-out {0%,84% {opacity:1} to {opacity:0}}
+.wild :is(.display,.word,.badge,.list strong) {animation:wobble .44s ease-in-out alternate 8}
+@keyframes wobble {0% {rotate:-3deg;scale:.95} 100% {rotate:3deg;scale:1.04}}
+@media(max-width:800px){
+  .fixture-title .display {font-size:16vw}
+  .split-flap {gap:5px;margin-top:18px}
+  .fixture-title .chalk {left:22%;bottom:-10%;width:157px}
+  .fixture {row-gap:56px}
+  .live .megaphone b {display:block;right:-3%;font-size:clamp(16px,4vw,22px);top:-6%}
+  .live .departments .supporter {
+    position:sticky;top:0;z-index:2;background:var(--paper);padding-block:22px;
+  }
+  .live .departments {padding-top:28px;gap:15px}
+  .live .departments a {scroll-margin-top:min(42vw,232px)}
+  .end-print {padding-top:10vw}
+  .live .opener {--lap:35svh;height:calc(max(690px,100svh) + var(--lap))}
+}
+@media(prefers-reduced-motion:reduce) {
+  .floodlights,.chaos {display:none}
+}

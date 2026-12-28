@@ -149,8 +149,6 @@
   }
   .poster-copy,.switcher {animation:slide-up .8s .29s var(--ease) backwards}
   @keyframes slide-up {from {translate:0 42px;opacity:0}}
-  .tape {animation:tape-on .98s var(--ease) backwards}
-  @keyframes tape-on {from {translate:-100% 50%;rotate:-8deg}}
 }
 
 
@@ -169,13 +167,21 @@
              url(/posters/cup.webp) center top/cover;
 }
 .terrace .display {
-  position:absolute;bottom:6%;width:100%;padding:0 var(--edge);
-  font-size:19.5vw;line-height:1;
-  display:flex;justify-content:space-between;align-items:flex-end;
-  transform:skew(-6deg);
+  position:absolute;bottom:9%;width:100%;padding:0 var(--edge);
+  font:700 8.8vw/1.06 var(--khand),var(--dm),sans-serif;letter-spacing:0;
+  display:flex;justify-content:space-between;align-items:baseline;white-space:nowrap;
+  transform:skew(-6deg) rotate(-2deg);text-shadow:0 .05em .16em #070a10bb;
 }
 .terrace .display span {color:var(--paper)}
-.terrace .display em {transform:none}
+.terrace .display em {position:relative;transform:none}
+.terrace .display svg {
+  position:absolute;width:68%;bottom:-.18em;right:1%;color:var(--saffron);
+  rotate:-2deg;
+}
+@media(max-width:800px) {
+  .terrace .display {flex-direction:column;align-items:flex-start;font-size:min(15.15vw,17svh);bottom:8%}
+  .terrace .display em {align-self:flex-end}
+}
 .manifesto {display:flex;justify-content:space-between;align-items:center;gap:40px;padding:1vw var(--edge) 4vw}
 .manifesto p {max-width:56ch;margin:0}
 .fan {
@@ -283,18 +289,33 @@
    between the directory and detail view above the diagonal sweep. */
 @media(prefers-reduced-motion:no-preference) {
   ::view-transition-group(*) {animation-duration:.63s;animation-timing-function:cubic-bezier(.71,0,.19,1)}
-  ::view-transition-old(root) {animation:fold-away .61s cubic-bezier(.55,0,.3,1) both}
-  ::view-transition-new(root) {animation:cut-in .61s cubic-bezier(.6,0,.2,1) both}
+  ::view-transition-old(root) {animation:recoil .65s ease-out both}
+  ::view-transition-new(root) {animation:impact-hole .66s cubic-bezier(.5,0,.15,1) both}
+  ::view-transition-group(match-ball) {
+    z-index:20;left:-26vmin;top:calc(50vh - 11vmin);transform:none;
+    animation:hit-six .68s linear both;
+  }
+  ::view-transition-old(match-ball) {display:none}
+  ::view-transition-new(match-ball) {animation:none;mix-blend-mode:normal}
+  @keyframes hit-six {
+    from {translate:0 21vh;scale:.23;rotate:-195deg}
+    33% {translate:calc(50vw + 15vmin) 0;scale:.92;rotate:32deg}
+    45% {translate:calc(50vw + 15vmin) 0;scale:1.28 .87;rotate:65deg}
+    to {translate:calc(100vw + 60vmin) -42vh;scale:2.2;rotate:350deg}
+  }
+  @keyframes recoil {
+    0%,31% {transform:none}
+    41% {transform:scale(1.13) rotate(-2deg)}
+    53% {transform:scale(1.04) rotate(1deg)}
+    to {transform:scale(1.2) rotate(-3deg)}
+  }
+  @keyframes impact-hole {
+    0%,31% {clip-path:polygon(50% 50%,50% 50%,50% 50%,50% 50%,50% 50%,50% 50%,50% 50%,50% 50%,50% 50%,50% 50%,50% 50%,50% 50%,50% 50%,50% 50%,50% 50%,50% 50%,50% 50%,50% 50%,50% 50%,50% 50%,50% 50%,50% 50%,50% 50%,50% 50%,50% 50%,50% 50%,50% 50%,50% 50%,50% 50%,50% 50%,50% 50%,50% 50%)}
+    52% {clip-path:polygon(78% 50%,69% 54%,76% 61%,66% 61%,70% 70%,61% 66%,61% 76%,54% 69%,50% 78%,46% 69%,39% 76%,39% 66%,30% 70%,34% 61%,24% 61%,31% 54%,22% 50%,31% 46%,24% 39%,34% 39%,30% 30%,39% 34%,39% 24%,46% 31%,50% 22%,54% 31%,61% 24%,61% 34%,70% 30%,66% 39%,76% 39%,69% 46%)}
+    to {clip-path:polygon(162% 50%,125% 65%,154% 93%,113% 92%,130% 130%,92% 113%,93% 154%,65% 125%,50% 162%,35% 125%,7% 154%,8% 113%,-30% 130%,-13% 92%,-54% 93%,-25% 65%,-62% 50%,-25% 35%,-54% 7%,-13% 8%,-30% -30%,8% -13%,7% -54%,35% -25%,50% -62%,65% -25%,93% -54%,92% -13%,130% -30%,113% 8%,154% 7%,125% 35%)}
+  }
   ::view-transition-image-pair(root) {isolation:isolate;background:#d1ff22}
   ::view-transition-old(root),::view-transition-new(root) {mix-blend-mode:normal}
-  @keyframes fold-away {
-    from {clip-path:polygon(0 0,135% 0,100% 100%,0 100%)}
-    to {clip-path:polygon(0 0,0 0,-35% 100%,0 100%);transform:scale(.88) rotate(-4deg)}
-  }
-  @keyframes cut-in {
-    from {clip-path:polygon(130% 0,130% 0,130% 100%,100% 100%);transform:scale(1.1) translateX(12%)}
-    to {clip-path:polygon(0 0,130% 0,130% 100%,-30% 100%);transform:none}
-  }
   .inside .decal,.fan a:is(:focus,:active) .decal {view-transition-name:sport-decal}
   .inside .mast {view-transition-name:header}
   .mobile-menu[open] {animation:menu-sweep .48s var(--ease)}
@@ -349,6 +370,4 @@
 }
 @media(prefers-reduced-motion:no-preference) {
   .pick {animation:slide-up .48s var(--ease)}
-  .tape-track:has(a:focus-visible) {animation:none}
-  .tape button:focus-visible {outline-offset:-5px}
 }

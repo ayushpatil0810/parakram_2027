@@ -36,8 +36,9 @@
 }
 @media(prefers-reduced-motion:no-preference) {
   .reel {animation:slide-up .8s .29s var(--ease) backwards}
-  .frames b {animation:print-time 5.4s linear both}
-  .poster[data-direction="0"] .frames b {animation-duration:4.2s}
+  .frames b {animation:print-time 3.6s linear both}
+  .poster:has(.current[data-scene="raid"]) .frames b {animation-duration:4s}
+  .poster[data-direction="0"] .frames b {animation-duration:3.2s}
   .reel[data-playing=false] b,.poster:has(dialog[open]) .frames b,
   .poster:has(.badge:active) .frames b,.frames:has(:focus-visible) b {animation-play-state:paused}
   @keyframes print-time {from {transform:scaleX(0)}}

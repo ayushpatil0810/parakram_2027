@@ -1,9 +1,11 @@
 /* The festival palette is isolated from the existing admin tools. */
+.match-ball {position:fixed;left:-26vmin;top:calc(50% - 11vmin);width:22vmin;pointer-events:none;view-transition-name:match-ball}
 .fest {
   --paper: #fffbea;
   --ink: #0c1017;
   --lime: #d1ff22;
   --blue: #1038dc;
+  --saffron: #ff8a2b;
   --edge: clamp(22px, 4.5vw, 96px);
   --ease: cubic-bezier(.17,.87,.24,1);
   background: var(--paper);
@@ -40,10 +42,22 @@ html:has(dialog[open]) {overflow:hidden}
   justify-content:space-between; background:var(--blue);
 }
 .poster .mast {background:transparent}
-.crest {transition: rotate .35s var(--ease)}
-.crest:hover {rotate:-12deg;color:var(--lime)}
-.crest svg {width:clamp(60px,5.4vw,96px)}
-.mast > nav {position:absolute;left:50%;translate:-50%;gap:clamp(24px,3.1vw,70px);font-size:clamp(14px,1.04vw,18px);font-weight:800;text-transform:uppercase}
+.mast .audio-toggle {display:grid;place-items:center;margin-left:auto;margin-right:14px;width:44px;height:44px}
+.audio-toggle:is(:hover,[aria-pressed=true]) {color:var(--lime)}
+.crest {display:flex;align-items:center;gap:clamp(7px,.85vw,18px);flex:none}
+.crest span {font-size:clamp(18px,1.65vw,28px);font-weight:500;line-height:1}
+.crest img {width:clamp(112px,11.25vw,196px);height:auto;background:var(--paper);padding:5px 7px;border-radius:4px}
+.crest:hover svg {rotate:-12deg;color:var(--lime)}
+.crest svg {width:clamp(52px,5vw,96px);transition:rotate .35s var(--ease)}
+.mast > nav {margin-inline:auto;gap:clamp(24px,3.1vw,70px);font-size:clamp(14px,1.04vw,18px);font-weight:800;text-transform:uppercase}
+@media(min-width:801px) {
+  .mast .audio-toggle {margin-left:0}
+}
+@media(min-width:801px) and (max-width:1024px) {
+  .mast > nav {gap:1.85vw;font-size:13px}
+  .mast .audio-toggle {margin-right:4px}
+  .fest .mast .action {padding:0 15px;gap:8px;font-size:13px}
+}
 .mast nav a {position:relative; padding:10px 0}
 .mast nav a::after {
   content:"";position:absolute; left:-5%; right:-5%; bottom:3px; height:6px;
@@ -102,21 +116,7 @@ html:has(dialog[open]) {overflow:hidden}
 .switcher .round {background:var(--paper)}
 .switcher span {font:20px/1 var(--anton);gap:10px;font-variant-numeric:tabular-nums}
 .switcher i {width:32px;height:2px;background:currentColor}
-.tape {
-  position:absolute; bottom:0;left:-2%;width:104%;transform:rotate(-1.35deg);z-index:5;
-  height:var(--strip);overflow:hidden;color:var(--ink);background:var(--lime);
-}
-.tape-track,.tape-track div,.tape a {display:flex;align-items:center;width:max-content;height:100%}
-.tape-track {animation:run 65s linear infinite}
-.tape-track div {flex-shrink:0}
-.tape[data-paused=true] .tape-track,.tape-track:is(:hover,:focus-within) {animation-play-state:paused}
-.tape a {text-transform:uppercase; font:clamp(25px,2.2vw,48px)/1 var(--anton);transform:skew(-5deg)}
-.tape a:hover {text-decoration:underline;text-underline-offset:4px}
-.tape svg {margin:0 2.6vw}
-.tape button {position:absolute;right:1.9%;top:0;height:100%;background:var(--lime);padding:0 14px}
-.tape button svg {margin:0}
 @keyframes ink-in {0%,34% {clip-path:inset(0 100% 0 0)}100% {clip-path:inset(0)}}
-@keyframes run {to {transform:translateX(-50%)}}
 
 .arcade {width:min(580px,94vw);background:var(--blue)}
 .scoreboard {background:var(--lime);color:var(--ink);padding:12px 18px;justify-content:space-between;font-weight:900}
@@ -210,10 +210,12 @@ html:has(dialog[open]) {overflow:hidden}
 @media (max-width: 800px) {
   .mast {height:82px}
   .mast > nav {display:none}
-  .mast .action {margin-left:auto;height:42px;font-size:13px;gap:10px;padding:0 18px}
+  .mast .action {height:42px;font-size:13px;gap:10px;padding:0 18px}
+  .mast .audio-toggle {margin-right:5px}
   .hamburger {width:44px;height:44px;display:grid;align-content:center;justify-items:end;gap:6px;margin-left:10px}
   .hamburger span {width:28px;height:3px;background:currentColor}
-  .crest svg {width:56px}
+  .crest svg {width:clamp(36px,11vw,56px)}
+  .crest img {width:clamp(77px,24vw,130px);padding:4px 5px}
   .lineup,.fixture,.about,.detail,.studio {grid-template-columns:1fr;gap:36px;padding-block:64px}
   .lineup br {display:none}
 
@@ -233,6 +235,18 @@ html:has(dialog[open]) {overflow:hidden}
   .sub-nav a {font-size:13px;gap:6px}
   .detail {padding-top:24px}
   .waiting {padding-block:17svh}
+}
+@media(max-width:480px) {
+  .mast {padding-inline:4vw}
+  .mast .action {padding-inline:13px;font-size:12px}
+  .mast .action svg {display:none}
+  .mast .audio-toggle {margin-right:1px}
+  .mast .hamburger {margin-left:1px}
+  .mast .crest {gap:1.5vw}
+}
+@media(max-width:359px) {
+  .mast .action {padding-inline:9px;font-size:11px}
+  .mast .audio-toggle,.mast .hamburger {width:39px}
 }
 @media (max-width: 700px), (max-aspect-ratio: 4/5) {
   .opener {--strip:54px}
@@ -254,9 +268,6 @@ html:has(dialog[open]) {overflow:hidden}
   .switcher .round {height:44px;width:44px}
   .switcher span {position:absolute;bottom:56px;right:0;gap:8px;font-size:17px}
   .switcher i {width:22px}
-  .tape {bottom:0;rotate:-.65deg}
-  .tape svg {margin:0 22px;width:21px}
-  .tape button svg {margin:0;width:13px}
 }
 @media (max-aspect-ratio: 1/2) {
   .player {width:112vw;top:32%;left:65%}
@@ -271,8 +282,6 @@ html:has(dialog[open]) {overflow:hidden}
   html {scroll-behavior:auto}
   .fest * {animation:none!important;transition:none!important}
   .player,.title-block {--dx:0px;--dy:0px}
-  .tape {overflow:auto;scrollbar-width:none}
-  .tape button,.tape-track div[aria-hidden=true] {display:none}
 }
 
 @media (min-aspect-ratio: 5/4) and (min-width:801px) {

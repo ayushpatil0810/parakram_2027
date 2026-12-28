@@ -5,6 +5,7 @@ import Inside from "../../components/Inside";
 import Sticker from "../../components/Sticker";
 import { Arrow } from "../../components/Graphics";
 import { sports, getSportBySlug } from "../../data/sports";
+import PuneriPati from "../../components/PuneriPati";
 
 export function generateStaticParams() {
   return sports.map(s => ({ sport: s.slug }));
@@ -31,7 +32,11 @@ export default async function SportPage({params}: {params: Promise<{sport:string
   return <Inside>
     <div className="sub-nav"><Link href="/sports"><Arrow angle={180}/> All sports</Link><Link href={"/sports/"+next.slug}>{next.name} <Arrow/></Link></div>
     <section className="detail">
-      <div><h1 className="display">{sport.name}</h1><p>{chants[sport.slug]}</p></div>
+      <div>
+        <h1 className="display">{sport.name}</h1>
+        <p>{chants[sport.slug]}</p>
+        <PuneriPati sport={sport.slug}/>
+      </div>
       <div className="facts">
         <Sticker slug={sport.slug}/>
         <h2>{sport.eligibility}</h2>
