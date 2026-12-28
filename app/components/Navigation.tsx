@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { hasSound, toggleSound } from "./sound";
 import { Arrow, Crest, Cross } from "./Graphics";
 
-const links = [["Home", "/"], ["About", "/#about"], ["Sports", "/sports"], ["Schedule", "/#schedule"], ["Jersey", "/jersey"]];
+const links = [["Home", "/"], ["About", "/#about"], ["Sports", "/sports"], ["Schedule", "/#schedule"], ["My order", "/orders"]];
 
 export default function Navigation() {
   const menu = useRef<HTMLDialogElement>(null);
@@ -38,7 +38,7 @@ export default function Navigation() {
         <path d={sound?"M16 8Q20 12 16 16M19 5Q26 12 19 19":"M16 9L22 15M16 15L22 9"}/>
       </svg>
     </button>
-    <Link className="action" href="/register">Register <Arrow angle={-45}/></Link>
+    <Link className="action" href="/jersey">Get jersey <Arrow angle={-45}/></Link>
     <button className="hamburger" aria-label="Open menu" onClick={() => menu.current?.showModal()}><span/><span/></button>
     <dialog ref={menu} className="mobile-menu" aria-label="Site menu">
       <button className="round" aria-label="Close menu" onClick={() => menu.current?.close()}><Cross close/></button>

@@ -59,7 +59,7 @@ export default function Home() {
           </svg>
         </div>
         <div><p>Match dates and venues are still being decided. The 2027 fixtures will appear here once confirmed.</p>
-          <Link className="action" href="/register">Registration <Arrow angle={-45}/></Link>
+          <Link className="action" href="/jersey">Get jersey <Arrow angle={-45}/></Link>
         </div>
       </section>
       <Departments/>

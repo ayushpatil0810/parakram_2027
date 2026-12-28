@@ -17,7 +17,7 @@ export default async function Teams({params}: {params: Promise<{department:strin
       <div><h1 className="display">{dept.shortName}</h1><p>{dept.name}</p></div>
       <div className="facts">
         <h2>2027 squads</h2>
-        <p>Team lists for {dept.shortName} will appear here once confirmed.</p>
+        <p>Contact your {dept.shortName} coordinator to join a team. Players and supporters can both wear the kit.</p>
         <Link href="/jersey" className="action">Jersey studio <Arrow angle={-45}/></Link>
       </div>
     </section>

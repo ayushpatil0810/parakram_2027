@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import "./festival.css";
 import "./motion.css";
+import "./operations.css";
 import { PageReady } from "./components/MatchLink";
 
 const anton = localFont({

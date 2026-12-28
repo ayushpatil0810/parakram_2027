@@ -40,8 +40,8 @@ export default async function SportPage({params}: {params: Promise<{sport:string
       <div className="facts">
         <Sticker slug={sport.slug}/>
         <h2>{sport.eligibility}</h2>
-        <p>DIT Pimpri, Pune<br/>2027 fixtures to be announced</p>
-        <Link href="/register" className="action">Registration <Arrow angle={-45}/></Link>
+        <p>DIT Pimpri, Pune<br/>2027 fixtures to be announced<br/>To play, contact your department coordinator.</p>
+        <Link href="/jersey" className="action">Get jersey <Arrow angle={-45}/></Link>
         {sport.slug === "basketball" && <KeepUp/>}
       </div>
     </section>

@@ -12,4 +12,4 @@ Inferred from the existing project, DIT Pimpri students in Pune explore their in
 ## Content boundaries
 The 2027 lineup includes 11 sports and 10 departments at DIT Pimpri. The sports directory lists eligibility for boys and girls. The home posters feature cricket, kabaddi and girls’ tug of war. Past winners cover 2022 through 2026.
 
-Registration is coming soon. Dates, fixtures, team lists and jersey sales remain unconfirmed. Keep previews distinct from official submissions and preserve existing admin and Appwrite code.
+Students can personalize and order one jersey each. Only department coordinators and admins manage rosters. Dates and fixtures remain unconfirmed.

@@ -1,0 +1,923 @@
+.desk {
+  --bg: #f5f7fa;
+  --surface: #fff;
+  --wash: #f1f4f8;
+  --edge: #dee4ec;
+  --line: #cbd4df;
+  --text: #192536;
+  --muted: #59687c;
+  --primary: #2059c2;
+  --subtle: #ecf2ff;
+  --solid: #2357b7;
+  --bar: #5282d1;
+  --danger: #b42332;
+  --warn: #fff1f1;
+  --success: #126447;
+  --ok: #e5f6ee;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100svh;
+  font:
+    400 14px/1.5 var(--dm),
+    system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  color-scheme: light;
+  letter-spacing: 0;
+  text-align: left;
+}
+.desk[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #10151d;
+  --surface: #191f29;
+  --wash: #222b39;
+  --edge: #303a49;
+  --line: #415064;
+  --text: #e5eaf2;
+  --muted: #a9b5c7;
+  --primary: #9dbfff;
+  --subtle: #243752;
+  --solid: #2e61be;
+  --bar: #709bd9;
+  --danger: #ff9eaa;
+  --warn: #41272f;
+  --success: #84d9b9;
+  --ok: #1a3932;
+}
+html:has(.desk) {
+  scroll-behavior: auto;
+  background: var(--bg);
+  scrollbar-color: #8190a4 transparent;
+}
+.desk ::selection {
+  background: var(--solid);
+  color: white;
+}
+.desk :focus-visible {
+  outline: 3px solid var(--bar);
+  outline-offset: 2px;
+}
+.desk svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  stroke-width: 1.8;
+}
+.desk :is(button, a, summary) {
+  cursor: pointer;
+  font-weight: 600;
+}
+.desk button:disabled {
+  cursor: default;
+  opacity: 0.56;
+}
+.desk :is(button, a) {
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  line-height: 1.3;
+  font-size: 14px;
+  text-decoration: none;
+}
+.desk button {
+  padding: 8px 10px;
+  min-height: 36px;
+}
+.desk a,
+.desk .text-btn {
+  color: var(--primary);
+}
+.desk button:not(:disabled):hover {
+  background: var(--wash);
+}
+.desk a:hover {
+  text-decoration: underline;
+}
+.desk :is(.op-btn, .action) {
+  background: var(--solid);
+  color: white;
+  padding-inline: 14px;
+  min-height: 38px;
+}
+.desk :is(.op-btn, .action):not(:disabled):hover {
+  background: #194898;
+}
+.desk .danger-link {
+  color: var(--danger);
+}
+.desk .danger-link:not(:disabled):hover {
+  background: var(--warn);
+}
+.desk .destructive {
+  background: #b42332;
+}
+.desk .destructive:not(:disabled):hover {
+  background: #961927;
+}
+.desk :is(.secondary, .refresh-btn) {
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.desk :is(input:not([type="checkbox"], [type="hidden"]), select, textarea) {
+  display: block;
+  background: var(--surface);
+  color: var(--text);
+  min-height: 38px;
+  padding: 7px 10px;
+  font:
+    400 14px/1.4 var(--dm),
+    system-ui,
+    sans-serif;
+  width: 100%;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  min-width: 0;
+  max-width: 100%;
+}
+.desk :is(input[readonly], select:disabled) {
+  background: var(--wash);
+  color: var(--muted);
+}
+.desk input::placeholder {
+  color: var(--muted);
+}
+.desk input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  vertical-align: -3px;
+  margin-right: 7px;
+  accent-color: var(--solid);
+}
+.desk label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  min-width: 0;
+}
+.desk label :is(input:not([type="checkbox"]), select) {
+  margin-top: 5px;
+}
+.desk small {
+  font-size: 13px;
+  display: block;
+  color: var(--muted);
+  font-weight: 400;
+}
+.desk h1 {
+  font-weight: 700;
+  font-size: 29px;
+  letter-spacing: -0.035em;
+  line-height: 1.25;
+}
+.desk h2 {
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+.desk p {
+  color: var(--muted);
+  margin-block: 9px 16px;
+}
+.desk p b {
+  color: var(--text);
+}
+.desk .mobile-trigger {
+  display: none;
+}
+.desk .desk-layout {
+  display: grid;
+  grid-template-columns: 238px minmax(0, 1fr);
+}
+.desk :is(aside, .desk-drawer > div) {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  background: var(--surface);
+  padding: 22px 14px 16px;
+  overflow: auto;
+  height: 100dvh;
+}
+.desk aside {
+  position: sticky;
+  top: 0;
+  border-right: 1px solid var(--edge);
+}
+.desk .desk-brand,
+.desk .side-head,
+.desk .desk-toolbar,
+.desk .crumb,
+.desk .modal-head,
+.desk .gate-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.desk .side-head {
+  justify-content: space-between;
+  padding: 0 9px;
+}
+.desk .desk-brand {
+  font-size: 16px;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.desk .desk-brand small {
+  margin-top: 2px;
+  letter-spacing: 0;
+}
+.desk .desk-brand > span {
+  background: var(--solid);
+  color: white;
+  display: grid;
+  place-items: center;
+  width: 37px;
+  height: 37px;
+  border-radius: 10px;
+}
+.desk .desk-brand svg {
+  width: 26px;
+  height: auto;
+}
+.desk nav h2 {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0.085em;
+  text-transform: uppercase;
+  padding: 18px 12px 8px;
+}
+.desk nav button,
+.desk .side-lower > a,
+.desk .theme-switch {
+  width: 100%;
+  justify-content: flex-start;
+  color: var(--muted);
+  font-weight: 550;
+  gap: 12px;
+  padding: 11px 12px;
+  margin: 1px 0;
+}
+.desk nav button[aria-current="page"],
+.desk nav button[aria-current="page"]:not(:disabled):hover {
+  background: var(--subtle);
+  color: var(--primary);
+  font-weight: 650;
+}
+.desk .side-lower {
+  margin-top: auto;
+}
+.desk .theme-switch span {
+  margin-left: auto;
+  width: 30px;
+  height: 18px;
+  background: var(--muted);
+  border-radius: 12px;
+  padding: 3px;
+}
+.desk .theme-switch span:before {
+  content: "";
+  display: block;
+  border-radius: 50%;
+  width: 12px;
+  height: 12px;
+  background: white;
+}
+.desk .theme-switch[aria-checked="true"] span {
+  background: var(--solid);
+}
+.desk .theme-switch[aria-checked="true"] span:before {
+  margin-left: auto;
+}
+.desk .side-user {
+  border-top: 1px solid var(--edge);
+  padding: 16px 10px 0;
+  margin-top: 13px;
+  font-size: 13px;
+}
+.desk .pk-account {
+  display: block;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.desk .pk-account span {
+  display: block;
+  color: var(--muted);
+  margin-block: 3px 5px;
+}
+.desk .pk-account .text-btn {
+  padding: 6px 0;
+  min-height: 30px;
+  font-size: 13px;
+}
+.desk .desk-toolbar {
+  height: 68px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--edge);
+  padding: 0 clamp(18px, 3vw, 50px);
+  gap: 10px;
+}
+.desk .crumb {
+  color: var(--muted);
+  font-size: 14px;
+  margin-right: auto;
+}
+.desk .crumb b {
+  font-weight: 600;
+  color: var(--text);
+}
+.desk .crumb svg {
+  width: 14px;
+}
+.desk .desk-toolbar select {
+  width: auto;
+  max-width: 60%;
+}
+.desk .desk-body {
+  padding: 30px clamp(18px, 3vw, 50px) 64px;
+  max-width: 1680px;
+  margin: auto;
+}
+.desk .desk-body header {
+  margin-bottom: 24px;
+}
+.desk .desk-body header p {
+  margin: 5px 0;
+}
+.desk .desk-view {
+  min-width: 0;
+  border: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+.desk .desk-notice,
+.desk [role="alert"] {
+  background: var(--ok);
+  color: var(--success);
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  padding: 9px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 16px;
+  overflow-wrap: anywhere;
+}
+.desk .desk-notice {
+  position: sticky;
+  top: 10px;
+  z-index: 5;
+  box-shadow: 0 2px 6px #1028440a;
+}
+.desk .desk-notice button {
+  margin-left: auto;
+  min-height: 28px;
+  padding: 4px;
+}
+.desk [role="alert"] {
+  color: var(--danger);
+  background: var(--warn);
+}
+.desk .staff-gate {
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  padding: 90px 18px;
+}
+.desk .gate-toolbar {
+  position: absolute;
+  inset: 15px 3vw auto;
+  justify-content: space-between;
+}
+.desk .gate-toolbar button {
+  width: fit-content;
+}
+.desk .staff-gate section {
+  width: min(100%, 420px);
+  padding: clamp(24px, 4vw, 38px);
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  box-shadow: 0 6px 30px #13233f08;
+}
+.desk .staff-gate h1 {
+  margin-top: 36px;
+  font-size: 26px;
+}
+.desk .staff-gate .action {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 8px;
+}
+.desk .staff-gate [role="alert"] {
+  margin-top: 14px;
+}
+.desk .tally,
+.desk .charts,
+.desk .chart-stack {
+  display: grid;
+  gap: 16px;
+}
+.desk .tally {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.desk :is(.tally > div, .chart, .editor, .desk-list, .control, .settings-card, .report-links) {
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  padding: 20px;
+  min-width: 0;
+}
+.desk .tally span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 550;
+  color: var(--muted);
+}
+.desk .tally svg {
+  color: var(--primary);
+}
+.desk .tally strong {
+  font-size: clamp(24px, 2vw, 32px);
+  letter-spacing: -0.035em;
+  font-weight: 650;
+  display: block;
+  margin: 9px 0 2px;
+}
+.desk .charts {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.desk .week {
+  grid-column: span 2;
+}
+.desk .week-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.desk .week-plot {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 22px;
+  position: relative;
+  height: 192px;
+  background: repeating-linear-gradient(to top, transparent 0 39px, var(--edge) 39px 40px) 0 -26px;
+}
+.desk .week-plot > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 5px;
+  width: 14%;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.desk .week-plot span {
+  color: var(--muted);
+  background: var(--surface);
+  width: 100%;
+  text-align: center;
+  padding-top: 4px;
+}
+.desk .week-plot i {
+  width: 50%;
+  background: var(--bar);
+  min-height: 2px;
+  max-width: 48px;
+  border-radius: 4px 4px 0 0;
+}
+.desk .chart h2 {
+  margin: 0;
+}
+.desk .pk-bar {
+  display: grid;
+  grid-template-columns: 40% 1fr 36px;
+  align-items: center;
+  gap: 8px;
+  margin-top: 13px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.desk .pk-bar b {
+  text-align: right;
+  font-weight: 600;
+  color: var(--text);
+}
+.desk .pk-bar div {
+  background: var(--wash);
+  height: 7px;
+  border-radius: 4px;
+}
+.desk .pk-bar i {
+  display: block;
+  height: 100%;
+  background: var(--bar);
+  border-radius: inherit;
+}
+.desk .charts > div:last-child {
+  grid-column: 1/-1;
+  grid-template-columns: 1fr 1fr;
+}
+
+.desk :is(.control, .pk-row, .rule, .op-download, .report-links, .pages, .row-actions) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.desk .control {
+  align-items: flex-end;
+  gap: 16px;
+}
+.desk .control label {
+  flex: 1;
+  min-width: min(190px, 100%);
+}
+.desk .control label:first-child {
+  flex: 2;
+}
+.desk .op-download {
+  font-size: 13px;
+  color: var(--muted);
+  gap: 6px;
+}
+.desk .op-download span {
+  margin-right: 6px;
+}
+.desk .op-download a {
+  border: 1px solid var(--edge);
+  padding: 7px 11px;
+  font-size: 13px;
+  min-height: 36px;
+  color: var(--text);
+}
+.desk .op-download a:hover {
+  border-color: var(--line);
+  background: var(--wash);
+  text-decoration: none;
+}
+.desk .report-links {
+  padding: 12px 20px;
+  gap: 14px 32px;
+}
+.desk .report-links .op-btn {
+  margin-left: auto;
+}
+.desk .ops-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.desk .editor summary {
+  font-weight: 600;
+  line-height: 1.6;
+}
+.desk .editor summary::marker {
+  color: var(--muted);
+}
+.desk .editor[open] summary,
+.desk .editor h2 {
+  margin-bottom: 18px;
+}
+.desk .editor .pk-row,
+.desk .payment-control .pk-row {
+  margin-top: 14px;
+}
+.desk .desk-view .desk-list {
+  padding: 0;
+  overflow-wrap: anywhere;
+}
+.desk .pages {
+  padding: 11px 18px;
+  color: var(--muted);
+  font-size: 13px;
+  background: var(--wash);
+  border-radius: 9px 9px 0 0;
+}
+.desk .pages span {
+  margin-right: auto;
+}
+.desk .pages button {
+  color: var(--primary);
+  font-size: 13px;
+  min-height: 28px;
+  padding: 4px;
+}
+.desk .pages:not(:first-child) {
+  border-radius: 0 0 9px 9px;
+}
+.desk .record,
+.desk .order-record {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 15px 18px;
+  border-top: 1px solid var(--edge);
+  overflow-wrap: anywhere;
+}
+.desk .desk-list .record:hover,
+.desk .order-record:hover {
+  background: color-mix(in srgb, var(--wash) 60%, var(--surface));
+}
+.desk .desk-list .editor {
+  border: 0;
+  border-radius: 0;
+  border-top: 1px solid var(--edge);
+  padding: 15px 18px;
+}
+.desk .record > div:not(.row-actions) {
+  flex: 1;
+  min-width: min(155px, 100%);
+}
+.desk .record > span {
+  flex: 2;
+  min-width: min(190px, 100%);
+}
+.desk .record b {
+  font-weight: 600;
+}
+.desk .record small {
+  margin-top: 3px;
+}
+.desk .record .op-btn,
+.desk .order-record button {
+  font-size: 13px;
+  min-height: 32px;
+}
+.desk .order-record {
+  display: block;
+}
+.desk .order-record .record {
+  padding: 0;
+  border: 0;
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1fr auto;
+}
+.desk .order-record .record > div:not(.row-actions) {
+  min-width: 0;
+}
+.desk .order-record .pk-row {
+  margin-top: 12px;
+  justify-content: flex-end;
+}
+.desk .order-record .control {
+  margin: 12px 0 0;
+  padding: 0;
+  border: none;
+  background: none;
+}
+.desk .order-status {
+  justify-self: start;
+  color: var(--muted);
+  background: var(--wash);
+  padding: 4px 9px;
+  border-radius: 5px;
+  font-weight: 600;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.desk .record > .order-status {
+  min-width: 0;
+}
+.desk .order-status:is([data-status="Confirmed"], [data-status="Collected"]) {
+  color: var(--success);
+  background: var(--ok);
+}
+.desk .order-status:is([data-status="Under review"], [data-status="Ready for pickup"]) {
+  color: var(--primary);
+  background: var(--subtle);
+}
+.desk .order-status[data-status="Correction needed"] {
+  background: var(--warn);
+  color: var(--danger);
+}
+.desk .empty-state {
+  text-align: center;
+  padding: 30px 15px;
+}
+.desk .picker {
+  max-height: 340px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.desk .picker select {
+  max-width: 155px;
+  margin-left: auto;
+}
+.desk .importer {
+  display: grid;
+  gap: 12px;
+  margin: 12px 0;
+}
+.desk .importer a {
+  justify-self: start;
+}
+.desk input::file-selector-button {
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--wash);
+  color: var(--text);
+  padding: 6px 10px;
+  margin-right: 12px;
+  cursor: pointer;
+}
+.desk .desk-view[data-page="Settings"] > form {
+  background: var(--surface);
+  border-radius: 10px;
+  border: 1px solid var(--edge);
+  padding: 22px;
+}
+.desk .desk-view[data-page="Settings"] h2 {
+  margin-top: 28px;
+  font-size: 18px;
+}
+.desk .desk-view[data-page="Settings"] .record {
+  padding-inline: 0;
+  justify-content: space-between;
+}
+.desk .desk-view[data-page="Settings"] .record > b {
+  width: 150px;
+}
+.desk .desk-view[data-page="Settings"] .rule {
+  flex: 0 1 auto;
+}
+.desk .rule input {
+  max-width: 75px;
+}
+.desk .desk-view[data-page="Settings"] > form > .op-btn {
+  position: sticky;
+  bottom: 16px;
+  box-shadow: 0 1px 6px #0002;
+}
+.desk .payment-control img {
+  width: 178px;
+  height: 178px;
+  object-fit: contain;
+  background: white;
+}
+.desk .payment-control figcaption {
+  color: var(--muted);
+  margin: 6px 0 12px;
+}
+.desk dialog {
+  background: var(--surface);
+  color: var(--text);
+  border: 0;
+}
+.desk dialog::backdrop {
+  background: #07112766;
+}
+.desk .desk-confirm {
+  margin: auto;
+  border-radius: 12px;
+  width: min(460px, 92vw);
+  padding: 24px;
+  border: 1px solid var(--edge);
+}
+.desk .modal-head {
+  justify-content: space-between;
+}
+.desk .desk-confirm h2 {
+  font-size: 19px;
+}
+.desk .desk-confirm ul {
+  margin: 12px 0;
+  list-style: disc;
+  padding-left: 20px;
+}
+.desk .desk-confirm footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 22px;
+}
+.desk .desk-drawer {
+  margin: 0;
+  width: min(88%, 300px);
+  max-height: 100dvh;
+  max-width: none;
+}
+@media (max-width: 1220px) {
+  .desk .charts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .desk .week {
+    grid-column: 1/-1;
+  }
+  .desk .tally {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .desk .order-record .record {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 960px) {
+  .desk .desk-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .desk .desk-layout > aside {
+    display: none;
+  }
+  .desk .mobile-trigger {
+    display: inline-flex;
+  }
+  .desk .desk-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 4;
+  }
+  .desk .desk-notice {
+    top: 76px;
+  }
+}
+@media (max-width: 700px) {
+  .desk .desk-body {
+    padding: 22px 14px 50px;
+  }
+  .desk .desk-toolbar {
+    height: 62px;
+    gap: 8px;
+    padding: 0 14px;
+  }
+  .desk .desk-toolbar .mobile-trigger {
+    margin-right: auto;
+  }
+  .desk .crumb,
+  .desk .refresh-btn span {
+    display: none;
+  }
+  .desk .charts,
+  .desk .charts > div:last-child,
+  .desk .ops-fields,
+  .desk .order-record .record {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .desk .desk-view,
+  .desk .charts,
+  .desk .tally,
+  .desk .chart-stack {
+    gap: 12px;
+  }
+  .desk :is(.chart, .tally > div, .control, .report-links, .editor, .desk-view[data-page="Settings"] > form) {
+    padding: 14px;
+  }
+  .desk .tally span,
+  .desk .tally small {
+    font-size: 12px;
+  }
+  .desk .tally svg {
+    display: none;
+  }
+  .desk .tally strong {
+    font-size: 21px;
+  }
+  .desk .week-plot span {
+    font-size: 10px;
+  }
+  .desk .control label {
+    flex-basis: 100%;
+  }
+  .desk .record,
+  .desk .order-record {
+    padding: 14px;
+    gap: 8px;
+  }
+  .desk .record > div:not(.row-actions) {
+    min-width: 100%;
+  }
+  .desk .report-links .op-btn {
+    margin-left: 0;
+  }
+  .desk .record .row-actions,
+  .desk .order-record .pk-row {
+    justify-content: flex-start;
+  }
+  .desk .order-record .record {
+    gap: 9px;
+  }
+  .desk .desk-view[data-page="Settings"] .rule {
+    gap: 8px;
+  }
+  .desk .desk-view[data-page="Settings"] .rule label {
+    flex: 1;
+  }
+  .desk :is(input:not([type="checkbox"], [type="hidden"]), select, textarea) {
+    font-size: 16px;
+  }
+  .desk .desk-confirm {
+    padding: 17px;
+  }
+  .desk .gate-toolbar button {
+    font-size: 13px;
+    gap: 6px;
+  }
+}
