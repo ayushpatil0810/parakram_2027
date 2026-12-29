@@ -36,31 +36,30 @@
 }
 @media(prefers-reduced-motion:no-preference) {
   .reel {animation:slide-up .8s .29s var(--ease) backwards}
-  .frames b {animation:print-time 3.6s linear both}
-  .poster:has(.current[data-scene="raid"]) .frames b {animation-duration:4s}
-  .poster[data-direction="0"] .frames b {animation-duration:3.2s}
+  .frames b {animation:print-time 5.4s linear both}
+  .poster[data-direction="0"] .frames b {animation-duration:4.2s}
   .reel[data-playing=false] b,.poster:has(dialog[open]) .frames b,
-  .poster:has(.badge:active) .frames b,.frames:has(:focus-visible) b {animation-play-state:paused}
+  .frames:has(:focus-visible) b {animation-play-state:paused}
   @keyframes print-time {from {transform:scaleX(0)}}
 
   /* Cricket to kabaddi. Three oblique strips lock together for a beat.
      Keep the outgoing sheet until the last strip has cleared the frame. */
-  .poster[data-cut=true] .leaving {animation:clear-sheet 1.85s both}
+  .poster[data-transition="panels"] .leaving {animation:clear-sheet 1.85s both}
   @keyframes clear-sheet {0%,55% {opacity:1} 60%,100% {opacity:0}}
-  .poster[data-cut=true][data-direction] .current {
+  .poster[data-transition="panels"] .current {
     animation:next-sheet 1s .82s var(--ease) both;
   }
   @keyframes next-sheet {from {opacity:0;transform:scale(1.19)} 20% {opacity:1}}
-  .poster[data-cut=true] .current .player {animation-delay:.84s,0s}
-  .poster[data-cut=true] .current .swish {animation-delay:.85s}
-  .poster[data-cut=true] :is(.poster-copy h2,.poster-copy p,.frames span,.badge) {
+  .poster[data-transition="panels"] .current .player {animation-delay:.84s,0s}
+  .poster[data-transition="panels"] .current .swish {animation-delay:.85s}
+  .poster[data-transition="panels"] :is(.poster-copy h2,.poster-copy p,.frames span) {
     animation:give-space 1.82s both;
   }
   @keyframes give-space {
     0%,100% {opacity:1}
     14%,83% {opacity:0;visibility:hidden}
   }
-  .poster[data-cut=true] .cut {
+  .poster[data-transition="panels"] .cut {
     position:absolute;inset:0 -8%;z-index:5;pointer-events:none;
     display:flex;transform:skew(-9deg);
   }
@@ -72,30 +71,31 @@
     border-inline:3px solid var(--ink);
     animation:strip 1.62s var(--delay) cubic-bezier(.67,0,.15,1) both;
   }
-  .panel.six {--paint:#1038dc;--delay:0s;--edge-in:101%;--lean:-5deg}
-  .panel.raid {--paint:#db3707;--delay:.09s;--edge-in:-101%;--lean:3deg}
-  .panel.pull {--paint:#6216cc;--delay:.18s;--edge-in:101%;--lean:-4deg}
+  .panel.dunk {--paint:#1038dc;--delay:0s;--edge-in:101%;--lean:-5deg}
+  .panel.kick {--paint:#db3707;--delay:.09s;--edge-in:-101%;--lean:3deg}
+  .panel.smash {--paint:#6216cc;--delay:.18s;--edge-in:101%;--lean:-4deg}
   .panel img {
-    position:absolute;max-width:none;left:50%;top:29%;
-    width:clamp(59svh,105%,78svh);transform:translateX(-50%) skew(9deg);
+    position:absolute;max-width:none;left:50%;top:31%;
+    width:min(86%,59svh);transform:translateX(-50%) skew(9deg);
     filter:drop-shadow(-5px 1px 0 var(--paper));
     animation:push-in 1.62s var(--delay) ease-out both;
     transform-origin:0 18%;
   }
-  .panel.six img {left:57%;top:20%}
-  .panel.pull img {left:48%}
+  .panel.dunk img {left:65%;width:min(72%,54svh)}
+  .panel.kick img {left:57%}
+  .panel.smash img {left:38%;width:min(77%,56svh)}
   .panel strong {
     position:absolute;top:18%;left:50%;translate:-50%;rotate:var(--lean);
-    font:400 min(5vw,9svh)/1 var(--anton);text-transform:uppercase;
+    font:400 min(4.35vw,8svh)/1 var(--anton);text-transform:uppercase;
     white-space:nowrap;color:var(--ink);background:var(--lime);padding:.1em .22em;
   }
-  .panel.six strong {left:61%}
-  .panel.pull strong {left:34%}
+  .panel.dunk strong {left:62%}
+  .panel.smash strong {left:37%}
   .panel::after {
     content:"";position:absolute;inset:0;
     background:linear-gradient(#050c2266,transparent 20%,transparent 56%,#050c22ca);
   }
-  .poster[data-cut=true] .poster-copy {z-index:6}
+  .poster[data-transition="panels"] .poster-copy {z-index:6}
   @keyframes strip {
     from {translate:0 var(--edge-in)}
     28%,70% {translate:0}
@@ -104,26 +104,28 @@
   @keyframes push-in {from {scale:.94} to {scale:1.15}}
   /* In portrait, stack three long horizontal prints instead of cropping faces. */
   @media(max-aspect-ratio:6/5) {
-    .poster[data-cut=true] .cut {inset:-4% 0;flex-direction:column;transform:skewY(-6deg)}
+    .poster[data-transition="panels"] .cut {inset:-4% 0;flex-direction:column;transform:skewY(-6deg)}
     .panel {border-inline:none;border-block:3px solid var(--ink);animation-name:strip-across}
     @keyframes strip-across {
       from {translate:var(--edge-in)}
       28%,70% {translate:0}
       to {translate:calc(-1 * var(--edge-in))}
     }
-    .cut .panel img {width:min(65%,36svh);left:72%;top:6%;transform:translateX(-50%) skewY(6deg)}
-    .cut .six img {top:auto;bottom:0;transform:translate(-50%,35%) skewY(6deg)}
-    .cut .pull {flex:1.19}
-    .cut .pull img {top:1%}
+    .cut .panel img {width:min(48%,29svh);left:73%;top:6%;transform:translateX(-50%) skewY(6deg)}
+    .cut .dunk {flex:1.12}
+    .cut .dunk img {top:calc(17% + min(10svh,84px));width:min(44%,26svh)}
+    .cut .smash {flex:1.19}
+    .cut .smash img {top:3%;left:78%;width:min(48%,22svh)}
     .cut .panel strong {left:5%;translate:0;top:40%;font-size:min(8.5vw,6.5svh)}
-    .cut .six strong {top:57%}
-    .cut .pull strong {top:6%}
-    .panel.pull::after {background:linear-gradient(transparent 12%,#050c22cf 55%)}
+    .cut .dunk strong {top:57%}
+    .cut .smash strong {top:9%}
+    .panel.smash::after {background:linear-gradient(transparent 12%,#050c22cf 55%)}
   }
 
   /* Tug of war pulls open from the centre. The return to cricket
      uses the original torn-paper sweep. */
-  .poster[data-direction="1"] .current[data-scene=pull] {
+  .poster[data-transition="rope"] .leaving {animation-duration:.83s}
+  .poster[data-transition="rope"] .current {
     animation:rope-cut .83s cubic-bezier(.66,0,.2,1) both;
   }
   @keyframes rope-cut {

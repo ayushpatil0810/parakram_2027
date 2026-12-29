@@ -13,10 +13,10 @@ Visit [localhost:3000](http://localhost:3000). Run `npm run lint` and `npm run b
 
 ## Explore
 
-- Type `chaos` on the home page or triple tap the orange smiley for a four-second sticker storm. Escape ends it early. The speaker button enables the bat impact and the Chaos Mode crowd cheer for the current visit. Past Winners stays silent.
+- Type `chaos` on the home page for a four-second sticker storm. Escape ends it early. The speaker button enables the bat impact and the Chaos Mode crowd cheer for the current visit. Past Winners stays silent.
 - The eleven illustrated match tickets at the bottom of the hero link to individual sports. Hover or tab to lift a ticket. On smaller screens, swipe the tickets sideways and tap one to open the sport.
 - Drag the sport stickers sideways to knock them into each other. A tap still opens the sport. Move across the final Parakram wordmark to stretch the letters.
-- The posters cycle automatically while in view unless reduced motion is enabled. Use the pause button, select a progress strip, swipe horizontally or press arrow keys while a poster control has focus. Flick the orange smiley to scatter confetti. Open the basketball detail page to play Keep It Up. Only the personal best is stored in this browser.
+- The posters cycle automatically while in view unless reduced motion is enabled. Use the pause button, select a progress strip, swipe horizontally or press arrow keys while a poster control has focus. The automatic cricket-to-kabaddi transition features basketball, football and badminton. Open the basketball detail page to play Keep It Up. Only the personal best is stored in this browser.
 - Open `/sports` to browse the 11 sports and their eligibility or get a random suggestion. The department links at `/#teams` lead to the ten department pages.
 - Drag the jersey or use the flip button on `/jersey`. Export either side as a transparent 1200 × 1440 PNG.
 

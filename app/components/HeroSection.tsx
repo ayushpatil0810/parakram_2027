@@ -9,8 +9,7 @@ import "./match-tickets.css";
 import { sports } from "../data/sports";
 import { Arrow, Masthead, Year } from "./Graphics";
 import Navigation from "./Navigation";
-import Badge from "./Badge";
-import { PaperShower, PenTrail, reducedMotion } from "./FieldEffects";
+import { PenTrail, reducedMotion } from "./FieldEffects";
 
 const posters = [
   { id: "six", name: "Cricket", alt: "A batter hits a six" },
@@ -34,10 +33,16 @@ function Athlete({index}: {index:number}) {
   </div>;
 }
 
+const panels = [
+  { id: "dunk", name: "Basketball" },
+  { id: "kick", name: "Football" },
+  { id: "smash", name: "Badminton" },
+];
+
 function ThreeWayCut() {
   return <div className="cut" aria-hidden="true">
-    {posters.map(({id,name}) => <div className={"panel "+id} key={id}>
-      <Image alt="" src={"/posters/"+id+".webp"} width={1024} height={1536} loading="eager" unoptimized/>
+    {panels.map(({id,name}) => <div className={"panel "+id} key={id}>
+      <Image alt="" src={"/posters/"+id+".webp"} width={1024} height={1536} loading="eager" fetchPriority="low" unoptimized/>
       <strong>{name}</strong>
     </div>)}
   </div>;
@@ -63,7 +68,9 @@ function Tickets({featured}: {featured:string}) {
 }
 
 export default function HeroSection() {
-  const [{index,previous,direction,cut}, setPoster] = useState({index:0,previous:-1,direction:0,cut:false});
+  const [{index,previous,direction,transition}, setPoster] = useState({
+    index:0,previous:-1,direction:0,transition:"idle"
+  });
   const [stopped, stop] = useState(false);
   const [visible, setVisible] = useState(false);
   const down = useRef<{x:number;y:number}|null>(null);
@@ -79,9 +86,15 @@ export default function HeroSection() {
       update();
     }, {threshold:.45});
     observer.observe(stage.current!);
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    const settle = () => {
+      if (motion.matches) setPoster(p=>({...p,previous:-1,transition:"idle"}));
+    };
+    motion.addEventListener("change",settle);
     document.addEventListener("visibilitychange",update);
     return () => {
       observer.disconnect();
+      motion.removeEventListener("change",settle);
       document.removeEventListener("visibilitychange",update);
     };
   }, []);
@@ -89,17 +102,19 @@ export default function HeroSection() {
   function move(step:number, automatic=false) {
     if (!step) return;
     const animate=!reducedMotion();
-    setPoster(p=>({
-      index:(p.index+step+posters.length)%posters.length,
-      previous:animate?p.index:-1,
-      direction:Math.sign(step),
-      cut:automatic && animate && p.index===0,
-    }));
+    setPoster(p=>{
+      const next=(p.index+step+posters.length)%posters.length;
+      // Select one entrance. Cleaning up the outgoing scene must never start another.
+      const transition = !animate ? "idle"
+        : automatic && p.index===0 ? "panels"
+        : step>0 && posters[next].id==="pull" ? "rope" : "tear";
+      return {index:next,previous:animate?p.index:-1,direction:Math.sign(step),transition};
+    });
   }
 
   return <section className="opener" aria-label="Festival posters">
     <div className="opening-print">
-    <div className="poster" data-field="" ref={stage} data-direction={direction} data-cut={cut}
+    <div className="poster" ref={stage} data-direction={direction} data-transition={transition}
       onPointerMove={e => {
         if (e.pointerType !== "mouse" || reducedMotion()) return;
         const el = e.currentTarget;
@@ -127,7 +142,8 @@ export default function HeroSection() {
         <div key={posters[i].id} data-scene={posters[i].id} aria-hidden={i!==index}
           className={"scene " + (i===index ? "current" : "leaving")}
           onAnimationEnd={e=>{
-            if(e.target===e.currentTarget && i===previous) setPoster(p=>({...p,previous:-1,cut:false}));
+            if(e.target!==e.currentTarget || i!==previous) return;
+            setPoster(p=>p.previous===i && p.index===index ? {...p,previous:-1,transition:"idle"} : p);
           }}>
           <Image className="sky" alt="" src="/posters/sky.webp" fill unoptimized preload />
           <div className="title-block"><Masthead/><Year/></div>
@@ -137,8 +153,6 @@ export default function HeroSection() {
       <ThreeWayCut/>
       <canvas className="floodlights" aria-hidden="true"/>
       <PenTrail/>
-      <Badge/>
-      <PaperShower/>
       <div className="poster-copy">
         <h2>Inter-Department<br/>Sports Fest</h2>
         <p><svg aria-hidden="true" viewBox="0 0 24 24" width="18" fill="currentColor"><path fillRule="evenodd" d="M12 23S3 14 3 10a9 9 0 1 1 18 0c0 4-9 13-9 13Zm0-9a4 4 0 1 0 0-8 4 4 0 0 0 0 8"/></svg> DIT Pimpri, Pune</p>

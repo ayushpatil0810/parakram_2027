@@ -4,7 +4,6 @@ import { playSound } from "./sound";
 export function setupPlay(home:HTMLElement, signal:AbortSignal) {
   const field=home.querySelector<HTMLElement>(".fan")!;
   const footer=home.querySelector<HTMLElement>(".end-print")!;
-  const badge=home.querySelector<HTMLElement>(".badge")!;
   let game:ReturnType<typeof import("./physics").playground> | undefined;
   let endChaos: (()=>void) | undefined;
   let inside=false, played=false;
@@ -35,8 +34,7 @@ export function setupPlay(home:HTMLElement, signal:AbortSignal) {
   prepare.observe(field);
   observe.observe(field);
 
-  // Triple tap the smiley, or type the word anywhere on the home page.
-  let taps:number[]=[], keys="";
+  let keys="";
   async function chaos(){
     if(endChaos || signal.aborted) return;
     const {playground}=await import("./physics");
@@ -64,12 +62,6 @@ export function setupPlay(home:HTMLElement, signal:AbortSignal) {
       endChaos=undefined;
     };
   }
-  badge.addEventListener("click",()=>{
-    const now=performance.now();
-    taps=taps.filter(t=>now-t<1500);
-    taps.push(now);
-    if (taps.length===3) {taps=[];void chaos()}
-  },{signal});
   document.addEventListener("keydown",e=>{
     if (e.key==="Escape") endChaos?.();
     if (e.ctrlKey || e.altKey || e.metaKey || e.repeat || e.key.length!==1 || document.querySelector("dialog[open]")) return;

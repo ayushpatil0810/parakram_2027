@@ -39,44 +39,23 @@
 .six .impact {left:84%;top:-4%;rotate:70deg}
 .scene .swish {bottom:42%}
 .scene .six .swish {bottom:36%}
-.badge {
-  position:absolute; z-index:5; left:70%; top:61%;
-  width:clamp(86px,min(8.2vw,13svh),180px);
-  aspect-ratio:1;touch-action:none;user-select:none;border-radius:50%;
-  filter:drop-shadow(1px 6px 6px #080f3833);
-  font:400 16px/1 var(--anton);
-}
-.fest .badge {cursor:grab}
-.fest .badge:active {cursor:grabbing}
-.badge svg {rotate:13deg;transition:rotate .55s var(--ease),scale .45s var(--ease)}
-.badge:hover svg {rotate:-17deg;scale:1.16}
-.badge:active svg {scale:.9}
-.seal-type {transform-origin:center}
 .switcher b {font-weight:400}
-@media(max-aspect-ratio:5/4) {
-  .badge {top:47%;left:78%;width:12vw}
-  .poster:has([data-scene="pull"].current) .badge {top:61%;left:82%}
-}
 @media(max-width:700px),(max-aspect-ratio:4/5) {
-  .badge {top:44%;left:74%;width:clamp(66px,19vw,118px)}
   .scene .six .impact {left:78%;top:-3%}
   .underprint {transform:translate(4%,2%) rotate(3deg)}
   .scene .player .swish {bottom:44%}
-  .poster:has([data-scene="raid"].current) .badge {top:39%;left:77%}
-  .poster:has([data-scene="pull"].current) .badge {top:59%;left:78%}
 }
 @media(min-aspect-ratio:2/1) {
   .year {width:min(19%,34svh)}
-  .badge {left:64%;top:52%}
 }
 
 @media(prefers-reduced-motion:no-preference) {
   .scene.leaving {animation:pull .76s ease-out forwards;pointer-events:none}
   .poster[data-direction="-1"] {--tear:tear-left;--kick:-1}
-  .poster:not([data-direction="0"]) .current {
+  .poster[data-transition="tear"] .current {
     animation:var(--tear, tear-right) .7s cubic-bezier(.65,0,.24,1) both;
   }
-  .poster:not([data-direction="0"]) .current::before {
+  .poster:is([data-transition="tear"],[data-transition="rope"]) .current::before {
     animation:ink-flood .76s ease-out;
   }
   @keyframes tear-right {
@@ -88,7 +67,8 @@
     to {clip-path:polygon(0% 0,134.0% 0%,131.4% 8%,131.0% 11%,132.2% 12%,128.2% 18%,126.3% 24%,125.0% 25%,123.8% 32%,122.5% 36%,118.2% 37%,119.9% 44%,118.2% 48%,118.7% 50%,115.1% 59%,117.8% 60%,111.9% 69%,111.4% 73%,109.0% 78%,107.6% 79%,106.5% 86%,104.9% 91%,105.8% 92%,102.0% 100%,0% 100%)}
   }
   @keyframes pull {
-    to {transform:translateX(calc(-14% * var(--kick,1))) scale(1.24) rotate(-4deg)}
+    /* Keep both edges covered while the next poster opens from the middle. */
+    to {transform:translateX(calc(-9% * var(--kick,1))) scale(1.24)}
   }
   @keyframes ink-flood {
     0%,25% {background-color:var(--lime)}
@@ -129,16 +109,6 @@
     0%,45% {clip-path:inset(0 100% 0 0)}
     72% {clip-path:inset(0)}
   }
-  .badge {animation:stick 1.06s var(--ease)}
-  @keyframes stick {
-    0%,42% {scale:2.14;opacity:0;rotate:65deg}
-    64% {scale:.91;opacity:1;rotate:-13deg}
-    84% {scale:1.025;rotate:3deg}
-    to {scale:1;opacity:1;rotate:0deg}
-  }
-  .seal-type {animation:spin-type 24s linear infinite}
-  .badge:hover .seal-type {animation-play-state:paused}
-  @keyframes spin-type {to {rotate:360deg}}
   .switcher b {animation:count .45s var(--ease)}
   @keyframes count {from {translate:0 90%;opacity:0}}
   .switcher .round:hover svg {animation:advance .5s var(--ease)}
@@ -340,7 +310,7 @@
   }
 }
 @media(prefers-reduced-motion: reduce) {
-  .pen-trail,.shower,.badge {display:none}
+  .pen-trail,.shower {display:none}
   .fan a:is(:hover,:focus-visible) .decal {transform:none}
 }
 
